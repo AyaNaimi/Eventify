@@ -5,6 +5,7 @@ import Skeleton from '@/Components/Skeleton';
 import { Search, Filter, Sparkles, TrendingUp, Zap, MapPin, Calendar, Flame } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { router } from '@inertiajs/react';
+import SmartSearch from '@/Components/SmartSearch';
 
 export default function Index({ auth, events, categories, filters }) {
     const [loading, setLoading] = useState(true);
@@ -89,25 +90,8 @@ export default function Index({ auth, events, categories, filters }) {
                         ))}
                     </div>
 
-                    {/* Search Bar - Sleeker */}
-                    <div className="relative max-w-4xl mx-auto mb-20 group">
-                        <div className="absolute -inset-1 bg-gradient-to-r from-indigo-500 to-purple-600 rounded-[2.5rem] blur opacity-20 group-focus-within:opacity-40 transition duration-500" />
-                        <div className="relative flex items-center bg-slate-900/90 border border-white/10 rounded-[2rem] p-2 pr-6">
-                            <div className="pl-6 pr-4">
-                                <Search className="text-slate-500 w-6 h-6" />
-                            </div>
-                            <input
-                                type="text"
-                                placeholder="Looking for something specific? Search the pulse..."
-                                className="bg-transparent border-0 focus:ring-0 text-white text-lg w-full py-4 placeholder:text-slate-600"
-                                value={search}
-                                onChange={(e) => handleSearch(e.target.value)}
-                            />
-                            <div className="hidden md:flex items-center gap-2 px-4 py-2 bg-white/5 rounded-xl border border-white/5 text-slate-500 text-xs">
-                                <kbd>⌘</kbd> K
-                            </div>
-                        </div>
-                    </div>
+                    {/* Search Bar - Smart Search (Algolia Style) */}
+                    <SmartSearch initialValue={search} />
 
                     {/* Section Label: Trending Pulse */}
                     <div className="flex items-center gap-4 mb-8">

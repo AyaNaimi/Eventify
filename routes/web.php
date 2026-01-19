@@ -11,6 +11,7 @@ use App\Http\Controllers\WishlistController;
 use App\Http\Controllers\DevController;
 
 Route::get('/', [EventsController::class, 'index'])->name('home');
+Route::get('/api/search', [EventsController::class, 'searchApi'])->name('api.search');
 
 Route::get('/dashboard', [DashboardController::class, 'index'])
     ->middleware(['auth', 'verified'])
@@ -29,6 +30,11 @@ Route::middleware('auth')->group(function () {
         Route::post('/events/{event}', [EventsController::class, 'update'])->name('events.update'); // Using POST for file upload spoofing
         Route::delete('/events/{event}', [EventsController::class, 'destroy'])->name('events.destroy');
         Route::post('/verify-ticket', [RegistrationController::class, 'verify'])->name('tickets.verify');
+        
+        // Kiosk Mode
+        Route::get('/kiosk/scanner', function () {
+            return Inertia::render('Kiosk/Scanner');
+        })->name('kiosk.scanner');
     });
 
     // Admin Routes

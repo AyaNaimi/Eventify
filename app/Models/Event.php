@@ -20,6 +20,11 @@ class Event extends Model
         'status',
         'organizer_id',
         'category_id',
+        'price',
+        'is_early_bird',
+        'early_bird_price',
+        'early_bird_deadline',
+        'early_bird_limit',
     ];
 
     protected $casts = [

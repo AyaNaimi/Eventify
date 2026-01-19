@@ -17,6 +17,11 @@ export default function Create({ auth, categories }) {
         location: '',
         max_participants: '',
         category_id: '',
+        price: '',
+        is_early_bird: false,
+        early_bird_price: '',
+        early_bird_deadline: '',
+        early_bird_limit: '',
         image: null,
     });
 
@@ -197,6 +202,54 @@ export default function Create({ auth, categories }) {
                                             <input type="number" className={`glass-input w-full h-14 ${errors.max_participants ? 'border-red-500/50' : ''}`} placeholder="100" value={data.max_participants} onChange={e => setData('max_participants', e.target.value)} />
                                             {errors.max_participants && <p className="text-red-500 text-[9px] font-bold mt-2 uppercase tracking-widest flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.max_participants}</p>}
                                         </div>
+
+                                        {/* Pricing Section */}
+                                        <div className="col-span-2 border-t border-white/5 pt-6 mt-2">
+                                            <h4 className="text-white text-xs font-black uppercase tracking-widest mb-4 flex items-center gap-2"><Sparkles className="w-3 h-3 text-yellow-500" /> Revenue Protocol</h4>
+
+                                            <div className="grid grid-cols-2 gap-6">
+                                                <div>
+                                                    <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Standard Price</label>
+                                                    <div className="relative">
+                                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                                                        <input type="number" step="0.01" className={`glass-input w-full h-14 pl-8 ${errors.price ? 'border-red-500/50' : ''}`} placeholder="0.00" value={data.price} onChange={e => setData('price', e.target.value)} />
+                                                    </div>
+                                                </div>
+
+                                                <div className="flex items-center">
+                                                    <label className="flex items-center gap-3 cursor-pointer group">
+                                                        <input
+                                                            type="checkbox"
+                                                            checked={data.is_early_bird}
+                                                            onChange={e => setData('is_early_bird', e.target.checked)}
+                                                            className="w-5 h-5 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 bg-white/10 border-white/20"
+                                                        />
+                                                        <span className="text-slate-300 text-[10px] font-black uppercase tracking-widest group-hover:text-white transition-colors">Enable Early Bird Dynamic Pricing</span>
+                                                    </label>
+                                                </div>
+
+                                                {data.is_early_bird && (
+                                                    <div className="col-span-2 grid grid-cols-3 gap-4 animate-in fade-in slide-in-from-top-2">
+                                                        <div>
+                                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">EB Price</label>
+                                                            <div className="relative">
+                                                                <span className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 font-bold">$</span>
+                                                                <input type="number" step="0.01" className="glass-input w-full h-14 pl-8" placeholder="0.00" value={data.early_bird_price} onChange={e => setData('early_bird_price', e.target.value)} />
+                                                            </div>
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Deadline</label>
+                                                            <input type="date" className="glass-input w-full h-14" value={data.early_bird_deadline} onChange={e => setData('early_bird_deadline', e.target.value)} />
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Limit (Qty)</label>
+                                                            <input type="number" className="glass-input w-full h-14" placeholder="50" value={data.early_bird_limit} onChange={e => setData('early_bird_limit', e.target.value)} />
+                                                        </div>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        </div>
+
                                         <div className="col-span-2 relative">
                                             <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Conceptual Brief</label>
                                             <textarea className={`glass-input w-full h-40 py-4 ${errors.description ? 'border-red-500/50' : ''}`} placeholder="Drafting the experience..." value={data.description} onChange={e => setData('description', e.target.value)} />

@@ -20,7 +20,8 @@ class EventsController extends Controller
     {
         $query = Event::with(['category', 'organizer'])
             ->where('status', 'approved')
-            ->where('date', '>=', now());
+            ->whereDate('date', '>=', now()) // Ensure date is today or future
+            ->orderBy('date', 'asc'); // Show soonest events first
 
         if ($request->has('search')) {
             $query->where('title', 'like', '%' . $request->search . '%');
@@ -38,6 +39,11 @@ class EventsController extends Controller
 
         return Inertia::render('Events/Index', [
             'events' => $query->paginate(9)->through(function ($event) {
+                $event->ticket_types = $event->ticketTypes->map(function ($ticket) {
+                    $ticket->sold = (int) $ticket->sold;
+                    $ticket->capacity = (int) $ticket->capacity;
+                    return $ticket;
+                });
                 return array_merge($event->toArray(), [
                     'lowest_price' => $event->lowestPrice(),
                     'is_wishlisted' => Auth::check() ? $event->wishlists()->where('user_id', Auth::id())->exists() : false,
@@ -67,6 +73,11 @@ class EventsController extends Controller
             'max_participants' => 'required|integer|min:1',
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image|max:2048',
+            'price' => 'nullable|numeric|min:0',
+            'is_early_bird' => 'boolean',
+            'early_bird_price' => 'nullable|required_if:is_early_bird,true|numeric|min:0',
+            'early_bird_deadline' => 'nullable|required_if:is_early_bird,true|date',
+            'early_bird_limit' => 'nullable|required_if:is_early_bird,true|integer|min:1',
         ]);
 
         $validated['slug'] = Str::slug($validated['title']) . '-' . Str::random(5);
@@ -77,17 +88,41 @@ class EventsController extends Controller
         }
 
         unset($validated['image']);
+        $validated['status'] = 'approved'; // Auto-approve for demo
         $event = Event::create($validated);
 
-        // Automatically create a default ticket type for manipulation
-        \App\Models\TicketType::create([
-            'event_id' => $event->id,
-            'name' => 'General Admission',
-            'price' => 29.99,
-            'capacity' => $validated['max_participants'],
-        ]);
+        // Advanced Ticket Generation Protocol
+        if ($request->boolean('is_early_bird')) {
+            // Early Bird Tier
+             \App\Models\TicketType::create([
+                'event_id' => $event->id,
+                'name' => 'Early Bird Access',
+                'price' => $validated['early_bird_price'],
+                'capacity' => $validated['early_bird_limit'],
+            ]);
 
-        return redirect()->route('dashboard')->with('success', 'Event created and pending approval.');
+            // Remaining Capacity for Standard Tier
+            $remaining = max(0, $validated['max_participants'] - $validated['early_bird_limit']);
+            
+            if ($remaining > 0) {
+                \App\Models\TicketType::create([
+                    'event_id' => $event->id,
+                    'name' => 'General Admission',
+                    'price' => $validated['price'] ?? 0,
+                    'capacity' => $remaining,
+                ]);
+            }
+        } else {
+            // Standard Tier Only
+            \App\Models\TicketType::create([
+                'event_id' => $event->id,
+                'name' => 'General Admission',
+                'price' => $validated['price'] ?? 0,
+                'capacity' => $validated['max_participants'],
+            ]);
+        }
+
+        return redirect()->route('dashboard')->with('success', 'Event nodes initialized with pricing protocols.');
     }
 
     public function show(Event $event)
@@ -185,5 +220,35 @@ class EventsController extends Controller
         ]);
 
         return back()->with('success', 'Review transmitted to the Nexus.');
+    }
+    public function searchApi(Request $request)
+    {
+        $query = $request->get('q');
+        
+        if (strlen($query) < 2) {
+            return response()->json([]);
+        }
+
+        $events = Event::with('category')
+            ->where('status', 'approved')
+            ->where(function($q) use ($query) {
+                $q->where('title', 'like', "%{$query}%")
+                  ->orWhere('description', 'like', "%{$query}%")
+                  ->orWhere('location', 'like', "%{$query}%");
+            })
+            ->limit(5)
+            ->get()
+            ->map(function ($event) {
+                return [
+                    'id' => $event->id,
+                    'title' => $event->title,
+                    'slug' => $event->slug,
+                    'date' => $event->date->format('M d'),
+                    'category' => $event->category->name,
+                    'image' => $event->image_path ? '/storage/' . $event->image_path : null
+                ];
+            });
+
+        return response()->json($events);
     }
 }

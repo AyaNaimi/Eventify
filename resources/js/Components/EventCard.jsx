@@ -60,8 +60,8 @@ const EventCard = ({ event }) => {
                 </button>
             </div>
 
-            <div className="p-6 flex flex-col flex-grow glass-card rounded-t-none border-t-0 border-white/10 -mt-8 relative z-10 backdrop-blur-2xl">
-                <h3 className="text-2xl font-black text-white mb-3 line-clamp-1 group-hover:text-indigo-400 transition-colors tracking-tight">
+            <div className="p-6 flex flex-col flex-grow  rounded-t-none border-t-0 border-white/10 -mt-8 relative z-10 ">
+                <h3 className="text-xl pt-4 font-black text-white mb-3 line-clamp-1 group-hover:text-indigo-400 transition-colors tracking-tight">
                     {event.title}
                 </h3>
 

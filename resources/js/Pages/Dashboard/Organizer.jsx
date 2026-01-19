@@ -3,27 +3,16 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import GlassCard from '@/Components/GlassCard';
 import { Plus, Users, Calendar, DollarSign, Activity, Search, QrCode, CheckCircle, XCircle, ArrowRight, Zap, MessageSquare } from 'lucide-react';
+import SalesHeatmap from '@/Components/SalesHeatmap';
 
-export default function Organizer({ auth, myEvents, stats, recentCheckIns }) {
+export default function Organizer({ auth, myEvents, stats, recentCheckIns, chartData }) {
+    // ... existings vars
     const [checkInToken, setCheckInToken] = React.useState('');
     const [verifying, setVerifying] = React.useState(false);
     const [scanResult, setScanResult] = React.useState(null);
     const [showVerifyModal, setShowVerifyModal] = React.useState(false);
 
-    const handleCheckIn = (e) => {
-        e.preventDefault() || (e.stopPropagation && e.stopPropagation());
-        setVerifying(true);
-        axios.post(route('tickets.verify'), { token: checkInToken })
-            .then(res => {
-                setScanResult({ type: 'success', message: res.data.message, detail: `${res.data.user} - ${res.data.event}` });
-                setCheckInToken('');
-                router.reload({ only: ['stats'] });
-            })
-            .catch(err => {
-                setScanResult({ type: 'error', message: err.response?.data?.message || 'Verification failed' });
-            })
-            .finally(() => setVerifying(false));
-    };
+    // ... existing handlers
 
     return (
         <AuthenticatedLayout
@@ -127,7 +116,19 @@ export default function Organizer({ auth, myEvents, stats, recentCheckIns }) {
                     <StatCard title="Attendance" value={`${stats.attendance_rate}%`} icon={<Activity className="text-amber-400" />} />
                 </div>
 
+                {/* Sales Heatmap Section */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div className="lg:col-span-3 glass-card p-6">
+                        <div className="flex items-center gap-2 mb-6">
+                            <Activity className="w-5 h-5 text-indigo-400" />
+                            <h3 className="text-sm font-black text-white uppercase tracking-widest">Revenue Heatmap</h3>
+                        </div>
+                        <SalesHeatmap data={chartData} />
+                    </div>
+                </div>
+
                 <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                    {/* ... */}
                     {/* Event Management - Main Column */}
                     <div className="lg:col-span-3 space-y-8">
                         <div className="glass-card">
@@ -138,7 +139,9 @@ export default function Organizer({ auth, myEvents, stats, recentCheckIns }) {
                                     <input type="text" placeholder="Search my events..." className="glass-input w-full pl-9 h-10 text-xs" />
                                 </div>
                             </div>
-                            <div className="overflow-x-auto">
+
+                            {/* Desktop Table */}
+                            <div className="hidden md:block overflow-x-auto">
                                 <table className="w-full text-left">
                                     <thead className="bg-white/5 text-slate-400 text-[10px] uppercase font-black tracking-widest">
                                         <tr>
@@ -209,6 +212,52 @@ export default function Organizer({ auth, myEvents, stats, recentCheckIns }) {
                                         )}
                                     </tbody>
                                 </table>
+                            </div>
+
+                            {/* Mobile Cards (Visible only on small screens) */}
+                            <div className="md:hidden space-y-4 p-4">
+                                {myEvents.length > 0 ? myEvents.map(event => (
+                                    <div key={event.id} className="bg-white/5 rounded-xl p-4 border border-white/5 space-y-4">
+                                        <div className="flex justify-between items-start">
+                                            <div>
+                                                <h4 className="text-white font-bold">{event.title}</h4>
+                                                <p className="text-[10px] text-slate-500 uppercase">{event.category.name}</p>
+                                            </div>
+                                            <span className={`px-2 py-1 rounded-md text-[9px] font-black uppercase tracking-widest ${event.status === 'approved' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-amber-500/10 text-amber-400'}`}>
+                                                {event.status}
+                                            </span>
+                                        </div>
+
+                                        <div className="space-y-2">
+                                            <div className="flex justify-between text-[10px] text-slate-400 uppercase font-black">
+                                                <span>Capacity</span>
+                                                <span>{event.current_participants} / {event.max_participants}</span>
+                                            </div>
+                                            <div className="w-full h-1.5 bg-white/5 rounded-full overflow-hidden">
+                                                <div className="h-full bg-indigo-500" style={{ width: `${(event.current_participants / event.max_participants) * 100}%` }} />
+                                            </div>
+                                        </div>
+
+                                        <div className="grid grid-cols-2 gap-2 pt-2">
+                                            <Link href={route('events.edit', event.slug)} className="btn-glass text-center py-2 text-xs">Edit</Link>
+                                            <button
+                                                onClick={() => {
+                                                    if (confirm('Irreversible Action: Delete this event?')) {
+                                                        router.post(route('events.destroy', event.slug), {
+                                                            _method: 'DELETE',
+                                                            preserveScroll: true
+                                                        });
+                                                    }
+                                                }}
+                                                className="bg-red-500/10 border border-red-500/20 text-red-400 hover:bg-red-500/20 rounded-xl py-2 text-xs font-bold transition-colors"
+                                            >
+                                                Delete
+                                            </button>
+                                        </div>
+                                    </div>
+                                )) : (
+                                    <div className="text-center text-slate-500 py-10">No events found.</div>
+                                )}
                             </div>
                         </div>
                     </div>

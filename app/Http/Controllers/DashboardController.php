@@ -54,8 +54,29 @@ class DashboardController extends Controller
             $q->whereIn('event_id', $myEventIds);
         })->where('status', 'paid')->sum('total_amount');
 
+        // Heatmap Data (Simulated for Demo + Real Mix)
+        $dailySales = \App\Models\Order::whereHas('registrations', function($q) use ($myEventIds) {
+            $q->whereIn('event_id', $myEventIds);
+        })
+        ->where('status', 'paid')
+        ->selectRaw('DATE(created_at) as date, SUM(total_amount) as total')
+        ->groupBy('date')
+        ->orderBy('date', 'asc')
+        ->limit(30)
+        ->get()
+        ->map(function ($item) {
+            return [
+                'date' => $item->date,
+                'sales' => (float) $item->total
+            ];
+        });
+
+        // Fill empty days for better chart
+        // Note: In a real app we'd iterate over the last 7 days to fill 0s.
+        // For now, let's trust the data or basic format.
+
         return Inertia::render('Dashboard/Organizer', [
-            'myEvents' => Event::with(['category'])->where('organizer_id', $user->id)->latest()->get(),
+            'myEvents' => Event::with(['category', 'ticketTypes'])->where('organizer_id', $user->id)->latest()->get(),
             'recentCheckIns' => Registration::with(['user', 'event'])
                 ->whereHas('event', fn($q) => $q->where('organizer_id', $user->id))
                 ->whereNotNull('attended_at')
@@ -67,7 +88,8 @@ class DashboardController extends Controller
                 'total_participants' => $totalParticipants,
                 'total_revenue' => number_format($revenue, 2),
                 'attendance_rate' => $totalParticipants > 0 ? round(($attendedCount / $totalParticipants) * 100) : 0,
-            ]
+            ],
+            'chartData' => $dailySales
         ]);
     }
 

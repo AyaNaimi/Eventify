@@ -15,6 +15,15 @@ export default {
             fontFamily: {
                 sans: ['Figtree', ...defaultTheme.fontFamily.sans],
             },
+            colors: {
+                midnight: {
+                    900: '#1e293b', // Deep Slate fallback
+                    950: '#0f172a', // Midnight Blue
+                },
+                deep: {
+                    slate: '#1e293b',
+                }
+            },
         },
     },
 

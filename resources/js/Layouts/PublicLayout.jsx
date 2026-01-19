@@ -12,19 +12,19 @@ export default function PublicLayout({ children }) {
     return (
         <div className="min-h-screen">
             <Toast />
-            <nav className="bg-slate-900/50 backdrop-blur-md border-b border-white/5 sticky top-0 z-50">
-                <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <nav className="glass-premium mb-0 sticky top-0 md:top-4 mx-0 md:mx-4 z-50 md:mt-4 md:rounded-2xl border-x-0 md:border-x rounded-none">
+                <div className="px-4">
                     <div className="flex h-16 justify-between items-center">
                         <Link href="/" className="flex items-center gap-2 group">
-                            <div className="h-9 w-9 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:rotate-12 transition-all">
-                                <ApplicationLogo className="h-6 w-auto fill-current text-indigo-500" />
+                            <div className="h-9 w-9 bg-white/5 rounded-xl flex items-center justify-center border border-white/10 group-hover:rotate-12 transition-all shadow-[0_0_15px_rgba(99,102,241,0.3)]">
+                                <ApplicationLogo className="h-6 w-auto fill-current text-indigo-400 drop-shadow-[0_0_5px_rgba(99,102,241,0.8)]" />
                             </div>
-                            <span className="text-xl font-black text-white tracking-tighter uppercase italic">Eventify</span>
+                            <span className="text-xl font-black text-white tracking-tighter uppercase italic drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]">Eventify</span>
                         </Link>
 
                         {/* Desktop Navigation */}
                         <div className="hidden md:flex items-center gap-8">
-                            <Link href={route('home')} className="text-slate-400 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">
+                            <Link href={route('home')} className="text-slate-300 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
                                 Explore Pulse
                             </Link>
 
@@ -34,7 +34,7 @@ export default function PublicLayout({ children }) {
                                 </Link>
                             ) : (
                                 <div className="flex items-center gap-6">
-                                    <Link href={route('login')} className="text-slate-400 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest">
+                                    <Link href={route('login')} className="text-slate-300 hover:text-white transition-colors text-[10px] font-black uppercase tracking-widest hover:drop-shadow-[0_0_8px_rgba(255,255,255,0.5)]">
                                         Login
                                     </Link>
                                     <Link href={route('register')} className="btn-premium py-2 px-6 text-[10px]">
@@ -48,7 +48,7 @@ export default function PublicLayout({ children }) {
                         <div className="md:hidden">
                             <button
                                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                                className="p-2 text-slate-400 hover:text-white transition-colors"
+                                className="p-2 text-slate-300 hover:text-white transition-colors"
                             >
                                 {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                             </button>
@@ -58,7 +58,7 @@ export default function PublicLayout({ children }) {
 
                 {/* Mobile Navigation Dropdown */}
                 {isMenuOpen && (
-                    <div className="md:hidden border-t border-white/5 bg-slate-900/95 backdrop-blur-xl animate-in fade-in slide-in-from-top-4 duration-300">
+                    <div className="md:hidden border-t border-white/5 bg-midnight-950/95 backdrop-blur-xl animate-in fade-in slide-in-from-top-4 duration-300 rounded-b-2xl">
                         <div className="px-4 py-8 space-y-6">
                             <Link
                                 href={route('home')}
@@ -105,10 +105,10 @@ export default function PublicLayout({ children }) {
                 {children}
             </main>
 
-            <footer className="bg-slate-900/50 border-t border-white/5 py-12 mt-20 relative overflow-hidden">
+            <footer className="bg-midnight-950/50 border-t border-white/5 py-12 mt-20 relative overflow-hidden backdrop-blur-sm">
                 <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-64 bg-indigo-500/5 blur-[80px] rounded-full" />
                 <div className="max-w-7xl mx-auto px-4 text-center relative z-10">
-                    <div className="flex items-center justify-center gap-2 mb-6 opacity-30">
+                    <div className="flex items-center justify-center gap-2 mb-6 opacity-50">
                         <ApplicationLogo className="h-5 w-auto fill-current text-white" />
                         <span className="text-xs font-black text-white uppercase tracking-[0.4em]">Eventify</span>
                     </div>

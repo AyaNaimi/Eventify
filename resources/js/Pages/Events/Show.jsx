@@ -76,24 +76,31 @@ export default function Show({ auth, event, isRegistered, isWishlisted }) {
         >
             <Head title={event.title} />
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12 pb-20">
                 {/* Left Column: Image and Description */}
-                <div className="lg:col-span-2 space-y-8">
-                    <div className="relative h-[30rem] w-full rounded-[3rem] overflow-hidden shadow-2xl border border-white/10 group">
+                <div className="lg:col-span-2 space-y-6 lg:space-y-8">
+                    <div className="relative h-[20rem] md:h-[30rem] w-full rounded-[2rem] md:rounded-[3rem] overflow-hidden shadow-2xl border border-white/10 group">
                         <img
                             src={event.image_path ? `/storage/${event.image_path}` : 'https://images.unsplash.com/photo-1540575861501-7cf05a4b125a?q=80&w=1080'}
                             alt={event.title}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-1000"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-900/20 to-transparent" />
-                        <div className="absolute bottom-10 left-10 right-10 flex justify-between items-end">
-                            <div className="max-w-xl">
-                                <span className="px-5 py-2 bg-indigo-600/90 backdrop-blur-xl text-white text-[10px] font-black rounded-full mb-6 inline-block uppercase tracking-[0.2em] shadow-2xl border border-white/10">
+                        <div className="absolute bottom-6 left-6 right-6 md:bottom-10 md:left-10 md:right-10 flex flex-col md:flex-row justify-between items-end gap-4">
+                            <div className="max-w-xl w-full">
+                                <span className="px-4 py-1.5 md:px-5 md:py-2 bg-indigo-600/90 backdrop-blur-xl text-white text-[9px] md:text-[10px] font-black rounded-full mb-4 md:mb-6 inline-block uppercase tracking-[0.2em] shadow-2xl border border-white/10">
                                     {event.category.name}
                                 </span>
-                                <h1 className="text-5xl md:text-7xl font-black text-white tracking-tighter leading-[0.9] drop-shadow-2xl">
+                                <h1 className="text-3xl sm:text-4xl md:text-7xl font-black text-white tracking-tighter leading-[0.9] drop-shadow-2xl mb-2">
                                     {event.title}
                                 </h1>
+                                {/* Debugging Status Badge */}
+                                <div className="mt-2 md:mt-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/40 border border-white/10 backdrop-blur-md">
+                                    <div className={`w-2 h-2 rounded-full ${event.status === 'approved' ? 'bg-green-500' : 'bg-red-500'} animate-pulse`} />
+                                    <span className="text-[9px] md:text-[10px] font-mono text-white/70 uppercase tracking-widest">
+                                        System Status: {event.status}
+                                    </span>
+                                </div>
                             </div>
                             <div className="hidden md:flex items-center gap-3 bg-white/5 backdrop-blur-2xl px-5 py-3 rounded-[2rem] border border-white/10 text-white text-[10px] font-black uppercase tracking-widest shadow-2xl">
                                 <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_10px_rgba(16,185,129,0.8)]" />
@@ -102,7 +109,7 @@ export default function Show({ auth, event, isRegistered, isWishlisted }) {
                         </div>
                     </div>
 
-                    <div className="glass-card p-12 space-y-12">
+                    <div className="glass-card bg-white/5 p-12 space-y-12">
                         <div>
                             <h3 className="text-3xl font-black text-white mb-8 tracking-tighter uppercase">Conceptual Brief</h3>
                             <div className="prose prose-invert max-w-none text-slate-400 leading-relaxed text-lg font-medium">
@@ -226,8 +233,8 @@ export default function Show({ auth, event, isRegistered, isWishlisted }) {
                 </div>
 
                 {/* Right Column: Info Card and Action */}
-                <div className="space-y-8">
-                    <GlassCard className="p-10 space-y-10 sticky top-24 overflow-hidden group rounded-[3rem]">
+                <div className=" space-y-8">
+                    <GlassCard className=" p-10 space-y-10 sticky top-24 overflow-hidden group rounded-[3rem] bg-white/5">
                         <div className="absolute -top-20 -right-20 w-48 h-48 bg-indigo-600/20 blur-[80px] rounded-full group-hover:bg-indigo-600/40 transition-all duration-1000" />
 
                         <div className="space-y-8 relative z-10">
@@ -279,13 +286,16 @@ export default function Show({ auth, event, isRegistered, isWishlisted }) {
                             ) : (
                                 <button
                                     onClick={handleRegister}
-                                    disabled={processing || event.current_participants >= event.max_participants}
-                                    className={`w-full py-6 rounded-[2.5rem] font-black text-sm uppercase tracking-[0.2em] transition-all shadow-[0_25px_50px_rgba(79,70,229,0.3)] ${event.current_participants >= event.max_participants
-                                        ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-white/5'
+                                    disabled={processing || (currentTicket && parseInt(currentTicket.sold) >= parseInt(currentTicket.capacity))}
+                                    className={`w-full py-6 rounded-[2.5rem] font-black text-sm uppercase tracking-[0.2em] transition-all shadow-[0_25px_50px_rgba(79,70,229,0.3)] ${(currentTicket && parseInt(currentTicket.sold) >= parseInt(currentTicket.capacity)) || processing
+                                        ? 'bg-slate-800 text-slate-500 cursor-not-allowed border border-white/5 shadow-none'
                                         : 'bg-gradient-to-br from-indigo-600 to-purple-700 text-white hover:scale-[1.03] hover:shadow-indigo-500/60 active:scale-95 border border-white/20'
                                         }`}
                                 >
-                                    {event.current_participants >= event.max_participants ? 'Terminal Offline' : 'Initialize Pass'}
+                                    {currentTicket && parseInt(currentTicket.sold) >= parseInt(currentTicket.capacity)
+                                        ? 'Tier Sold Out'
+                                        : (processing ? 'Processing...' : 'Initialize Pass')
+                                    }
                                 </button>
                             )}
 
@@ -296,7 +306,7 @@ export default function Show({ auth, event, isRegistered, isWishlisted }) {
                         </div>
                     </GlassCard>
 
-                    <GlassCard className="p-10 rounded-[3rem] border-white/5 relative overflow-hidden group">
+                    <GlassCard className=" p-10 rounded-[3rem] border-white/5 relative overflow-hidden group bg-white/5">
                         <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/5 blur-[40px] rounded-full" />
                         <h4 className="font-black text-[10px] text-slate-600 uppercase tracking-[0.3em] mb-6">Authority Nexus</h4>
                         <div className="flex items-center justify-between relative z-10">
@@ -330,7 +340,7 @@ export default function Show({ auth, event, isRegistered, isWishlisted }) {
             {/* Nexus Uplink Modal */}
             {showContactModal && (
                 <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm animate-in fade-in duration-300">
-                    <GlassCard className="max-w-lg w-full p-10 relative overflow-hidden">
+                    <GlassCard className="max-w-lg w-full p-10 relative overflow-hidden bg-white/5">
                         <div className="absolute -top-20 -right-20 w-48 h-48 bg-indigo-500/10 blur-[80px] rounded-full" />
 
                         <button
