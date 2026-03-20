@@ -1,0 +1,2209 @@
+﻿node.exe : 
+2026-02-04T20:47:14.596Z 
+vite:config config file 
+loaded in 233.89ms
+At C:\Program 
+Files\nodejs\npx.ps1:29 
+char:3
++   & $NODE_EXE $NPX_CLI_JS 
+$args
++   
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo           
+   : NotSpecified: (2026-02  
+  -04T20:4...ded in 233.89   
+ ms:String) [], RemoteExc    
+eption
+    + FullyQualifiedErrorId  
+   : NativeCommandError
+ 
+2026-02-04T20:47:14.606Z 
+vite:env loading env files: [
+  'C:/wamp64/www/Eventify/.en
+v',
+  'C:/wamp64/www/Eventify/.en
+v.local',
+  'C:/wamp64/www/Eventify/.en
+v.production',
+  'C:/wamp64/www/Eventify/.en
+v.production.local'
+]
+2026-02-04T20:47:14.610Z 
+vite:env env files loaded in 
+5.00ms
+2026-02-04T20:47:14.620Z 
+vite:env using resolved env: 
+{
+  APP_NAME: 'Eventify',
+  APP_ENV: 'local',
+  APP_KEY: 'base64:ZALkd2InOu
+xr7dMLj4U2e60F4u6dXlBX8IlDiJa
+YDPE=',
+  APP_DEBUG: 'true',
+  APP_URL: 'https://gabriel-i
+magination-strengths-jesse.tr
+ycloudflare.com',
+  APP_LOCALE: 'en',
+  APP_FALLBACK_LOCALE: 'en',
+  APP_FAKER_LOCALE: 'en_US',
+  APP_MAINTENANCE_DRIVER: 
+'file',
+  BCRYPT_ROUNDS: '12',
+  LOG_CHANNEL: 'stack',
+  LOG_STACK: 'single',
+  LOG_DEPRECATIONS_CHANNEL: 
+'null',
+  LOG_LEVEL: 'debug',
+  DB_CONNECTION: 'mysql',
+  DB_HOST: '127.0.0.1',
+  DB_PORT: '3306',
+  DB_DATABASE: 'eventify',
+  DB_USERNAME: 'root',
+  DB_PASSWORD: '',
+  SESSION_DRIVER: 'database',
+  SESSION_LIFETIME: '120',
+  SESSION_ENCRYPT: 'false',
+  SESSION_PATH: '/',
+  SESSION_DOMAIN: 'null',
+  BROADCAST_CONNECTION: 
+'log',
+  FILESYSTEM_DISK: 'public',
+  QUEUE_CONNECTION: 
+'database',
+  CACHE_STORE: 'database',
+  MEMCACHED_HOST: 
+'127.0.0.1',
+  REDIS_CLIENT: 'phpredis',
+  REDIS_HOST: '127.0.0.1',
+  REDIS_PASSWORD: 'null',
+  REDIS_PORT: '6379',
+  MAIL_MAILER: 'smtp',
+  MAIL_HOST: 
+'smtp.gmail.com',
+  MAIL_PORT: '587',
+  MAIL_USERNAME: 
+'ayanaimi21@gmail.com',
+  MAIL_PASSWORD: 'pnqx dnhg 
+sxsg qylt',
+  MAIL_ENCRYPTION: 'tls',
+  MAIL_FROM_ADDRESS: 
+'ayanaimi21@gmail.com',
+  MAIL_FROM_NAME: 'Eventify',
+  AWS_ACCESS_KEY_ID: '',
+  AWS_SECRET_ACCESS_KEY: '',
+  AWS_DEFAULT_REGION: 
+'us-east-1',
+  AWS_BUCKET: '',
+  
+AWS_USE_PATH_STYLE_ENDPOINT: 
+'false',
+  VITE_APP_NAME: 'Eventify',
+  ALLUSERSPROFILE: 
+'C:\\ProgramData',
+  ANTIGRAVITY_AGENT: '1',
+  ANTIGRAVITY_CLI_ALIAS: 
+'agy',
+  APPDATA: 'C:\\Users\\babas\
+\AppData\\Roaming',
+  CHROME_CRASHPAD_PIPE_NAME: 
+'\\\\.\\pipe\\crashpad_20556_
+KATTYONZRXLZJBPN',
+  COLOR: '0',
+  COLORTERM: 'truecolor',
+  CommonProgramFiles: 
+'C:\\Program Files\\Common 
+Files',
+  'CommonProgramFiles(x86)': 
+'C:\\Program Files 
+(x86)\\Common Files',
+  CommonProgramW6432: 
+'C:\\Program Files\\Common 
+Files',
+  COMPUTERNAME: 'AYA-PC',
+  ComSpec: 'C:\\WINDOWS\\syst
+em32\\cmd.exe',
+  DEBUG: 'vite:*',
+  DriverData: 'C:\\Windows\\S
+ystem32\\Drivers\\DriverData'
+,
+  EDITOR: 
+'C:\\WINDOWS\\notepad.exe',
+  EFC_29524_1262719628: '1',
+  EFC_29524_1592913036: '1',
+  EFC_29524_2283032206: '1',
+  EFC_29524_2775293581: '1',
+  EFC_29524_3789132940: '1',
+  GIT_ASKPASS: 'c:\\Users\\ba
+bas\\AppData\\Local\\Programs
+\\Antigravity\\resources\\app
+\\extensions\\git\\dist\\askp
+ass.sh',
+  HOME: 'C:\\Users\\babas',
+  HOMEDRIVE: 'C:',
+  HOMEPATH: '\\Users\\babas',
+  INIT_CWD: 
+'C:\\wamp64\\www\\Eventify',
+  JAVA_HOME: 'C:\\Program 
+Files\\Eclipse 
+Adoptium\\jdk-17\\',
+  LANG: 'en_US.UTF-8',
+  LOCALAPPDATA: 'C:\\Users\\b
+abas\\AppData\\Local',
+  LOGONSERVER: '\\\\AYA-PC',
+  NODE: 'C:\\Program 
+Files\\nodejs\\node.exe',
+  NODE_ENV: 'production',
+  npm_command: 'exec',
+  npm_config_cache: 'C:\\User
+s\\babas\\AppData\\Local\\npm
+-cache',
+  npm_config_globalconfig: 'C
+:\\Users\\babas\\AppData\\Roa
+ming\\npm\\etc\\npmrc',
+  npm_config_global_prefix: '
+C:\\Users\\babas\\AppData\\Ro
+aming\\npm',
+  npm_config_init_module: 'C:
+\\Users\\babas\\.npm-init.js'
+,
+  npm_config_local_prefix: 
+'C:\\wamp64\\www\\Eventify',
+  npm_config_node_gyp: 
+'C:\\Program Files\\nodejs\\n
+ode_modules\\npm\\node_module
+s\\node-gyp\\bin\\node-gyp.js
+',
+  npm_config_noproxy: '',
+  npm_config_npm_version: 
+'10.9.2',
+  npm_config_prefix: 'C:\\Use
+rs\\babas\\AppData\\Roaming\\
+npm',
+  npm_config_userconfig: 
+'C:\\Users\\babas\\.npmrc',
+  npm_config_user_agent: 
+'npm/10.9.2 node/v22.16.0 
+win32 x64 workspaces/false',
+  npm_execpath: 'C:\\Program 
+Files\\nodejs\\node_modules\\
+npm\\bin\\npm-cli.js',
+  npm_lifecycle_event: 'npx',
+  npm_lifecycle_script: 
+'vite',
+  npm_node_execpath: 
+'C:\\Program 
+Files\\nodejs\\node.exe',
+  npm_package_json: 'C:\\wamp
+64\\www\\Eventify\\package.js
+on',
+  NUMBER_OF_PROCESSORS: '8',
+  OneDrive: 
+'C:\\Users\\babas\\OneDrive',
+  OnlineServices: 'Online 
+Services',
+  OS: 'Windows_NT',
+  PAGER: 'cat',
+  Path: 'C:\\wamp64\\www\\Eve
+ntify\\node_modules\\.bin;C:\
+\wamp64\\www\\Eventify\\node_
+modules\\.bin;C:\\wamp64\\www
+\\node_modules\\.bin;C:\\wamp
+64\\node_modules\\.bin;C:\\no
+de_modules\\.bin;C:\\Program 
+Files\\nodejs\\node_modules\\
+npm\\node_modules\\@npmcli\\r
+un-script\\lib\\node-gyp-bin;
+c:\\Users\\babas\\AppData\\Lo
+cal\\Programs\\cursor\\resour
+ces\\app\\bin;C:\\Users\\baba
+s\\AppData\\Local\\Programs\\
+Opera;C:\\WINDOWS\\system32;C
+:\\WINDOWS;C:\\WINDOWS\\Syste
+m32\\Wbem;C:\\WINDOWS\\System
+32\\WindowsPowerShell\\v1.0\\
+;C:\\WINDOWS\\System32\\OpenS
+SH\\;C:\\Program 
+Files\\HP\\HP One 
+Agent;C:\\Program Files\\Git\
+\cmd;C:\\WINDOWS\\system32;C:
+\\WINDOWS;C:\\WINDOWS\\System
+32\\Wbem;C:\\WINDOWS\\System3
+2\\WindowsPowerShell\\v1.0\\;
+C:\\WINDOWS\\System32\\OpenSS
+H\\;C:\\wamp64\\bin\\mysql\\m
+ysql9.1.0\\bin;C:\\Program 
+Files\\MySQL\\MySQL Shell 8.0
+\\bin\\;C:\\Users\\babas\\App
+Data\\Local\\Programs\\Python
+\\Launcher\\;C:\\Users\\babas
+\\AppData\\Local\\Microsoft\\
+WindowsApps;C:\\FLUTTER\\S\\f
+lutter\\bin;C:\\Program 
+Files\\JetBrains\\PyCharm 
+2024.3\\bin;C:\\Program 
+Files\\JetBrains\\PyCharm 
+Community Edition 2024.3\\bin
+;C:\\Users\\babas\\AppData\\L
+ocal\\Programs\\Ollama;c:\\Us
+ers\\babas\\AppData\\Local\\P
+rograms\\cursor\\resources\\a
+pp\\bin;C:\\Program 
+Files\\nodejs\\;C:\\Program F
+iles\\cursor\\resources\\app\
+\bin;C:\\Program Files\\Docke
+r\\Docker\\resources\\bin;C:\
+\wamp64\\bin\\php\\php8.3.14;
+C:\\ProgramData\\ComposerSetu
+p\\bin;%JAVA_HOME%\\bin;C:\\P
+rogram Files\\PostgreSQL\\16\
+\bin;C:\\Users\\babas\\Downlo
+ads\\dream-home-interior-desi
+gner\\.venv\\Scripts\\python.
+exe;C:\\wamp64\\www\\evaluati
+on_2\\scripts;C:\\Users\\baba
+s\\AppData\\Local\\Programs\\
+Python\\Python312\\Scripts\\;
+C:\\Users\\babas\\AppData\\Lo
+cal\\Programs\\Python\\Python
+312\\;C:\\Users\\babas\\AppDa
+ta\\Local\\Programs\\Eclipse 
+Adoptium\\jdk-17.0.17.10-hots
+pot\\bin;C:\\Users\\babas\\sc
+oop\\shims;C:\\Users\\babas\\
+AppData\\Local\\pnpm;C:\\Prog
+ram Files\\MySQL\\MySQL 
+Shell 8.0\\bin\\;C:\\Users\\b
+abas\\AppData\\Local\\Program
+s\\Python\\Launcher\\;C:\\Use
+rs\\babas\\AppData\\Local\\Mi
+crosoft\\WindowsApps;C:\\FLUT
+TER\\S\\flutter\\bin;C:\\User
+s\\babas\\AppData\\Local\\Pro
+grams\\Microsoft VS 
+Code\\bin;C:\\Program 
+Files\\JetBrains\\PyCharm 
+2024.3\\bin;;C:\\Program 
+Files\\JetBrains\\PyCharm 
+Community Edition 2024.3\\bin
+;;C:\\Users\\babas\\AppData\\
+Local\\Programs\\Ollama;C:\\U
+sers\\babas\\AppData\\Roaming
+\\npm;C:\\Users\\babas\\AppDa
+ta\\Local\\Microsoft\\WinGet\
+\Packages\\Ngrok.Ngrok_Micros
+oft.Winget.Source_8wekyb3d8bb
+we;C:\\Users\\babas\\Download
+s\\stripe_1.31.0_windows_x86_
+64;C:\\Users\\babas\\AppData\
+\Roaming\\Composer\\vendor\\b
+in;C:\\Users\\babas\\AppData\
+\Local\\Microsoft\\WinGet\\Pa
+ckages\\aria2.aria2_Microsoft
+.Winget.Source_8wekyb3d8bbwe\
+\aria2-1.37.0-win-64bit-build
+1;C:\\Users\\babas\\AppData\\
+Local\\Programs\\Antigravity\
+\bin',
+  PATHEXT: '.COM;.EXE;.BAT;.C
+MD;.VBS;.VBE;.JS;.JSE;.WSF;.W
+SH;.MSC;.CPL',
+  platformcode: 'KV',
+  PNPM_HOME: 'C:\\Users\\baba
+s\\AppData\\Local\\pnpm',
+  PROCESSOR_ARCHITECTURE: 
+'AMD64',
+  PROCESSOR_IDENTIFIER: 
+'Intel64 Family 6 Model 140 
+Stepping 1, GenuineIntel',
+  PROCESSOR_LEVEL: '6',
+  PROCESSOR_REVISION: '8c01',
+  ProgramData: 
+'C:\\ProgramData',
+  ProgramFiles: 'C:\\Program 
+Files',
+  'ProgramFiles(x86)': 
+'C:\\Program Files (x86)',
+  ProgramW6432: 'C:\\Program 
+Files',
+  PROMPT: '$P$G',
+  PSModulePath: 'C:\\Users\\b
+abas\\OneDrive\\Documents\\Wi
+ndowsPowerShell\\Modules;C:\\
+Program Files\\WindowsPowerSh
+ell\\Modules;C:\\WINDOWS\\sys
+tem32\\WindowsPowerShell\\v1.
+0\\Modules',
+  PUBLIC: 
+'C:\\Users\\Public',
+  PyCharm: 'C:\\Program 
+Files\\JetBrains\\PyCharm 
+2024.3\\bin;',
+  'PyCharm Community 
+Edition': 'C:\\Program 
+Files\\JetBrains\\PyCharm 
+Community Edition 
+2024.3\\bin;',
+  RegionCode: 'NA',
+  SESSIONNAME: 'Console',
+  SystemDrive: 'C:',
+  SystemRoot: 'C:\\WINDOWS',
+  TEMP: 'C:\\Users\\babas\\Ap
+pData\\Local\\Temp',
+  TERM_PROGRAM: 'vscode',
+  TERM_PROGRAM_VERSION: 
+'1.107.0',
+  TMP: 'C:\\Users\\babas\\App
+Data\\Local\\Temp',
+  USERDOMAIN: 'AYA-PC',
+  USERDOMAIN_ROAMINGPROFILE: 
+'AYA-PC',
+  USERNAME: 'babas',
+  USERPROFILE: 
+'C:\\Users\\babas',
+  VBOX_MSI_INSTALL_PATH: 
+'C:\\Program 
+Files\\Oracle\\VirtualBox\\',
+  VSCODE_GIT_ASKPASS_EXTRA_AR
+GS: '',
+  VSCODE_GIT_ASKPASS_MAIN: 'c
+:\\Users\\babas\\AppData\\Loc
+al\\Programs\\Antigravity\\re
+sources\\app\\extensions\\git
+\\dist\\askpass-main.js',
+  VSCODE_GIT_ASKPASS_NODE: 'C
+:\\Users\\babas\\AppData\\Loc
+al\\Programs\\Antigravity\\An
+tigravity.exe',
+  VSCODE_GIT_IPC_HANDLE: '\\\
+\.\\pipe\\vscode-git-be1792ce
+b0-sock',
+  VSCODE_INJECTION: '1',
+  VSCODE_PYTHON_AUTOACTIVATE_
+GUARD: '1',
+  windir: 'C:\\WINDOWS',
+  ZES_ENABLE_SYSMAN: '1'
+}
+2026-02-04T20:47:14.626Z 
+vite:env loading env files: [
+  'C:/wamp64/www/Eventify/.en
+v',
+  'C:/wamp64/www/Eventify/.en
+v.local',
+  'C:/wamp64/www/Eventify/.en
+v.production',
+  'C:/wamp64/www/Eventify/.en
+v.production.local'
+]
+2026-02-04T20:47:14.627Z 
+vite:env env files loaded in 
+1.54ms
+2026-02-04T20:47:14.633Z 
+vite:env using resolved env: 
+{ VITE_APP_NAME: 'Eventify' }
+2026-02-04T20:47:14.770Z 
+vite:config using resolved 
+config: {
+  plugins: [
+    'vite:build-metadata',
+    
+'vite:watch-package-data',
+    'alias',
+    'vite:modulepreload-polyf
+ill',
+    'vite:resolve',
+    'vite:html-inline-proxy',
+    'vite:css',
+    'vite:esbuild',
+    'vite:json',
+    'vite:wasm-helper',
+    'vite:worker',
+    'vite:asset',
+    'vite:wasm-fallback',
+    'vite:define',
+    'vite:css-post',
+    'vite:build-html',
+    'vite:worker-import-meta-
+url',
+    
+'vite:asset-import-meta-url',
+    'vite:force-amd-wrap-requ
+ire',
+    'vite:force-systemjs-wrap
+-complete',
+    'vite:prepare-out-dir',
+    'commonjs',
+    'vite:data-uri',
+    'vite:rollup-options-plug
+ins',
+    
+'vite:dynamic-import-vars',
+    'vite:import-glob',
+    'laravel',
+    
+'vite:build-import-analysis',
+    'vite:esbuild-transpile',
+    'vite:terser',
+    'vite:license',
+    'vite:manifest',
+    'vite:ssr-manifest',
+    'vite:reporter',
+    'vite:load-fallback'
+  ],
+  build: {
+    target: [ 'chrome107', 
+'edge107', 'firefox104', 
+'safari16' ],
+    polyfillModulePreload: 
+true,
+    modulePreload: { 
+polyfill: true },
+    outDir: 'public\\build',
+    assetsDir: 'assets',
+    assetsInlineLimit: 0,
+    sourcemap: false,
+    terserOptions: {},
+    rollupOptions: { input: 
+[ 'resources/css/app.css', 
+'resources/js/app.jsx' ] },
+    commonjsOptions: { 
+include: [ /node_modules/ ], 
+extensions: [ '.js', '.cjs' 
+] },
+    
+dynamicImportVarsOptions: { 
+warnOnError: true, exclude: 
+[ /node_modules/ ] },
+    write: true,
+    emptyOutDir: null,
+    copyPublicDir: true,
+    license: false,
+    manifest: 
+'manifest.json',
+    lib: false,
+    ssrManifest: false,
+    ssrEmitAssets: false,
+    reportCompressedSize: 
+true,
+    chunkSizeWarningLimit: 
+500,
+    watch: null,
+    cssCodeSplit: true,
+    minify: 'esbuild',
+    ssr: false,
+    emitAssets: true,
+    createEnvironment: 
+[Function: 
+createEnvironment],
+    cssTarget: [ 
+'chrome107', 'edge107', 
+'firefox104', 'safari16' ],
+    cssMinify: true
+  },
+  base: '/build/',
+  publicDir: '',
+  server: {
+    port: 5173,
+    strictPort: false,
+    host: undefined,
+    allowedHosts: [
+      '__laravel_vite_placeho
+lder__.test',
+      '__laravel_vite_placeho
+lder__.test'
+    ],
+    https: undefined,
+    open: false,
+    proxy: undefined,
+    cors: {
+      origin: [
+        /^https?:\/\/(?:(?:[^
+:]+\.)?localhost|127\.0\.0\.1
+|\[::1\])(?::\d+)?$/,
+        'https://gabriel-imag
+ination-strengths-jesse.trycl
+oudflare.com',
+        /^https?:\/\/.*\.test
+(:\d+)?$/
+      ]
+    },
+    headers: {},
+    warmup: { clientFiles: 
+[], ssrFiles: [] },
+    middlewareMode: false,
+    fs: {
+      strict: true,
+      deny: [ '.env', 
+'.env.*', '*.{crt,pem}', 
+'**/.git/**' ],
+      allow: [ 
+'C:/wamp64/www/Eventify' ]
+    },
+    preTransformRequests: 
+true,
+    perEnvironmentStartEndDur
+ingDev: false,
+    perEnvironmentWatchChange
+DuringDev: false,
+    sourcemapIgnoreList: 
+[Function: isInNodeModules],
+    origin: 'http://__laravel
+_vite_placeholder__.test'
+  },
+  resolve: {
+    externalConditions: [ 
+'node', 'module-sync' ],
+    extensions: [
+      '.mjs',  '.js',
+      '.mts',  '.ts',
+      '.jsx',  '.tsx',
+      '.json'
+    ],
+    dedupe: [],
+    noExternal: [],
+    external: [],
+    preserveSymlinks: false,
+    alias: [
+      { find: '@', 
+replacement: '/resources/js' 
+},
+      {
+        find: 
+/^\/?@vite\/env/,
+        replacement: '/@fs/C:
+/wamp64/www/Eventify/node_mod
+ules/vite/dist/client/env.mjs
+'
+      },
+      {
+        find: 
+/^\/?@vite\/client/,
+        replacement: '/@fs/C:
+/wamp64/www/Eventify/node_mod
+ules/vite/dist/client/client.
+mjs'
+      }
+    ],
+    mainFields: [ 'browser', 
+'module', 'jsnext:main', 
+'jsnext' ],
+    conditions: [ 'module', 
+'browser', 
+'development|production' ],
+    builtins: []
+  },
+  ssr: {
+    target: 'node',
+    optimizeDeps: {
+      esbuildOptions: { 
+preserveSymlinks: false },
+      include: [],
+      exclude: [],
+      needsInterop: [],
+      extensions: [],
+      holdUntilCrawlEnd: 
+true,
+      force: false,
+      
+ignoreOutdatedRequests: 
+false,
+      noDiscovery: true
+    },
+    noExternal: [ 
+'laravel-vite-plugin' ],
+    external: [],
+    resolve: {
+      conditions: [ 
+'module', 'node', 
+'development|production' ],
+      externalConditions: [ 
+'node', 'module-sync' ]
+    }
+  },
+  environments: {
+    client: {
+      define: undefined,
+      resolve: {
+        externalConditions: 
+[ 'node', 'module-sync' ],
+        extensions: [
+          '.mjs',  '.js',
+          '.mts',  '.ts',
+          '.jsx',  '.tsx',
+          '.json'
+        ],
+        dedupe: [],
+        noExternal: [],
+        external: [],
+        preserveSymlinks: 
+false,
+        alias: [
+          { find: '@', 
+replacement: '/resources/js' 
+},
+          {
+            find: 
+/^\/?@vite\/env/,
+            replacement: '/@f
+s/C:/wamp64/www/Eventify/node
+_modules/vite/dist/client/env
+.mjs'
+          },
+          {
+            find: 
+/^\/?@vite\/client/,
+            replacement: '/@f
+s/C:/wamp64/www/Eventify/node
+_modules/vite/dist/client/cli
+ent.mjs'
+          }
+        ],
+        mainFields: [ 
+'browser', 'module', 
+'jsnext:main', 'jsnext' ],
+        conditions: [ 
+'module', 'browser', 
+'development|production' ],
+        builtins: []
+      },
+      keepProcessEnv: false,
+      consumer: 'client',
+      optimizeDeps: {
+        include: [],
+        exclude: [],
+        needsInterop: [],
+        extensions: [],
+        disabled: undefined,
+        holdUntilCrawlEnd: 
+true,
+        force: false,
+        
+ignoreOutdatedRequests: 
+false,
+        noDiscovery: false,
+        esbuildOptions: { 
+preserveSymlinks: false }
+      },
+      dev: {
+        warmup: [],
+        sourcemap: { js: 
+true },
+        sourcemapIgnoreList: 
+[Function: isInNodeModules],
+        
+preTransformRequests: true,
+        createEnvironment: 
+[Function: defaultCreateClien
+tDevEnvironment],
+        recoverable: true,
+        
+moduleRunnerTransform: false
+      },
+      build: {
+        target: [ 
+'chrome107', 'edge107', 
+'firefox104', 'safari16' ],
+        
+polyfillModulePreload: true,
+        modulePreload: { 
+polyfill: true },
+        outDir: 
+'public\\build',
+        assetsDir: 'assets',
+        assetsInlineLimit: 0,
+        sourcemap: false,
+        terserOptions: {},
+        rollupOptions: { 
+input: [ 
+'resources/css/app.css', 
+'resources/js/app.jsx' ] },
+        commonjsOptions: { 
+include: [ /node_modules/ ], 
+extensions: [ '.js', '.cjs' 
+] },
+        
+dynamicImportVarsOptions: { 
+warnOnError: true, exclude: 
+[ /node_modules/ ] },
+        write: true,
+        emptyOutDir: null,
+        copyPublicDir: true,
+        license: false,
+        manifest: 
+'manifest.json',
+        lib: false,
+        ssrManifest: false,
+        ssrEmitAssets: false,
+        
+reportCompressedSize: true,
+        
+chunkSizeWarningLimit: 500,
+        watch: null,
+        cssCodeSplit: true,
+        minify: 'esbuild',
+        ssr: false,
+        emitAssets: true,
+        createEnvironment: 
+[Function: 
+createEnvironment],
+        cssTarget: [ 
+'chrome107', 'edge107', 
+'firefox104', 'safari16' ],
+        cssMinify: true
+      },
+      plugins: [
+        {
+          name: 
+'vite:build-metadata',
+          renderChunk: 
+[AsyncFunction: renderChunk]
+        },
+        {
+          name: 
+'vite:watch-package-data',
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          watchChange: 
+[Function: watchChange]
+        },
+        {
+          name: 'alias',
+          buildStart: 
+[AsyncFunction: buildStart],
+          resolveId: 
+[Function: resolveId]
+        },
+        {
+          name: 'vite:modulep
+reload-polyfill',
+          resolveId: {
+            filter: { id: /^v
+ite\/modulepreload\-polyfill$
+/ },
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: /^ 
+vite\/modulepreload\-polyfill
+\.js$/ },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 
+'vite:resolve',
+          resolveId: {
+            filter: { id: { 
+exclude: 
+/^(?:\0|\/?virtual:)/ } },
+            handler: 
+[AsyncFunction: handler]
+          },
+          load: {
+            filter: {
+              id: [
+                
+/^__vite\-browser\-external/,
+                /^__vite\-opt
+ional\-peer\-dep/
+              ]
+            },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 
+'vite:html-inline-proxy',
+          resolveId: {
+            filter: { id: 
+/[?&]html-proxy\b/ },
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: 
+/[?&]html-proxy\b/ },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 'vite:css',
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          load: {
+            filter: {
+              id: /\.(css|les
+s|sass|scss|styl|stylus|pcss|
+postcss|sss)(?:$|\?)/
+            },
+            handler: 
+[AsyncFunction: handler]
+          },
+          transform: {
+            filter: {
+              id: {
+                include: /\.(
+css|less|sass|scss|styl|stylu
+s|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  
+/[?&]commonjs-proxy/,
+                  /[?&](?:wor
+ker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:esbuild',
+          configureServer: 
+[Function: configureServer],
+          transform: 
+[AsyncFunction: transform]
+        },
+        {
+          name: 'vite:json',
+          transform: {
+            filter: {
+              id: {
+                include: /\.j
+son(?:$|\?)(?!commonjs-(?:pro
+xy|external))/,
+                exclude: /[?&
+](?:worker|sharedworker|raw|u
+rl)\b/
+              }
+            },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 
+'vite:wasm-helper',
+          resolveId: {
+            filter: { id: 
+/^ vite\/wasm\-helper\.js$/ 
+},
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: {
+              id: [
+                
+/^ vite\/wasm\-helper\.js$/,
+                
+/(?<![?#].*)\.wasm\?init/
+              ]
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:worker',
+          buildStart: 
+[Function: buildStart],
+          load: {
+            filter: { id: /(?
+:\?|&)(worker|sharedworker)(?
+:&|$)/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          transform: {
+            filter: { id: /(?
+:\?|&)worker_file&type=(\w+)(
+?:&|$)/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle],
+          watchChange: 
+[Function: watchChange]
+        },
+        {
+          name: 'vite:asset',
+          perEnvironmentStart
+EndDuringDev: true,
+          buildStart: 
+[Function: buildStart],
+          resolveId: { 
+handler: [Function: handler] 
+},
+          load: {
+            filter: { id: { 
+exclude: /^\0/ } },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle]
+        },
+        {
+          name: 
+'vite:wasm-fallback',
+          load: { filter: { 
+id: /\.wasm$/ }, handler: 
+[Function: handler] }
+        },
+        {
+          name: 
+'vite:define',
+          transform: { 
+handler: [AsyncFunction: 
+handler] }
+        },
+        {
+          name: 
+'vite:css-post',
+          renderStart: 
+[Function: renderStart],
+          transform: {
+            filter: {
+              id: {
+                include: /\.(
+css|less|sass|scss|styl|stylu
+s|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  
+/[?&]commonjs-proxy/,
+                  /[?&](?:wor
+ker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[AsyncFunction: renderChunk],
+          augmentChunkHash: 
+[Function: augmentChunkHash],
+          generateBundle: 
+[AsyncFunction: 
+generateBundle]
+        },
+        {
+          name: 
+'vite:build-html',
+          transform: {
+            filter: { id: 
+/\.html$/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          generateBundle: 
+[AsyncFunction: 
+generateBundle]
+        },
+        {
+          name: 'vite:worker-
+import-meta-url',
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          transform: {
+            filter: {
+              code: /new\s+(?
+:Worker|SharedWorker)\s*\(\s*
+new\s+URL.+?import\.meta\.url
+/s
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:asset-import-meta-url',
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          transform: {
+            filter: {
+              id: {
+                exclude: [
+                  /^ vite\/pr
+eload\-helper\.js$/,
+                  /^C:\\wamp6
+4\\www\\Eventify\\node_module
+s\\vite\\dist\\client\\client
+\.mjs$/
+                ]
+              },
+              code: /new\s+UR
+L.+import\.meta\.url/s
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 'vite:force-a
+md-wrap-require',
+          renderChunk: 
+[Function: renderChunk]
+        },
+        {
+          name: 'vite:force-s
+ystemjs-wrap-complete',
+          renderChunk: 
+[Function: renderChunk]
+        },
+        {
+          name: 
+'vite:prepare-out-dir',
+          options: 
+[Function: options],
+          renderStart: { 
+order: 'pre', handler: 
+[Function: handler] }
+        },
+        {
+          name: 'commonjs',
+          version: '29.0.0',
+          options: 
+[Function: options],
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          load: 
+[AsyncFunction: load],
+          
+shouldTransformCachedModule: 
+[Function: 
+shouldTransformCachedModule],
+          transform: 
+[Function: transform]
+        },
+        {
+          name: 
+'vite:data-uri',
+          buildStart: 
+[Function: buildStart],
+          resolveId: 
+[Function: resolveId],
+          load: [Function: 
+load]
+        },
+        {
+          name: 
+'vite:dynamic-import-vars',
+          resolveId: {
+            filter: { id: /^ 
+vite\/dynamic\-import\-helper
+\.js$/ },
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: /^ 
+vite\/dynamic\-import\-helper
+\.js$/ },
+            handler: 
+[Function: handler]
+          },
+          transform: {
+            filter: {
+              id: {
+                exclude: /^C:
+\\wamp64\\www\\Eventify\\node
+_modules\\vite\\dist\\client\
+\client\.mjs$/
+              },
+              code: 
+/\bimport\s*[(/]/
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:import-glob',
+          buildStart: 
+[Function: buildStart],
+          transform: {
+            filter: { code: 
+'import.meta.glob' },
+            handler: 
+[AsyncFunction: handler]
+          },
+          hotUpdate: 
+[Function: hotUpdate]
+        },
+        {
+          name: 'laravel',
+          enforce: 'post',
+          config: [Function: 
+config],
+          configResolved: 
+[Function: configResolved],
+          transform: 
+[Function: transform],
+          configureServer: 
+[Function: configureServer]
+        },
+        {
+          name: 
+'vite:build-import-analysis',
+          resolveId: {
+            filter: { id: /^ 
+vite\/preload\-helper\.js$/ 
+},
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: /^ 
+vite\/preload\-helper\.js$/ 
+},
+            handler: 
+[Function: handler]
+          },
+          transform: {
+            filter: { code: 
+/import\s*\(/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle]
+        },
+        {
+          name: 
+'vite:esbuild-transpile',
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          renderChunk: 
+[AsyncFunction: renderChunk]
+        },
+        {
+          name: 
+'vite:terser',
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          renderChunk: 
+[AsyncFunction: renderChunk],
+          closeBundle: 
+[Function: closeBundle]
+        },
+        {
+          name: 
+'vite:license',
+          generateBundle: 
+[AsyncFunction: 
+generateBundle]
+        },
+        {
+          name: 
+'vite:manifest',
+          perEnvironmentStart
+EndDuringDev: true,
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          buildStart: 
+[Function: buildStart],
+          generateBundle: 
+[Function: generateBundle]
+        },
+        {
+          name: 
+'vite:reporter',
+          sharedDuringBuild: 
+true,
+          perEnvironmentStart
+EndDuringDev: true,
+          transform: 
+[Function: transform],
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          renderStart: 
+[Function: renderStart],
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle],
+          writeBundle: 
+[AsyncFunction: writeBundle]
+        },
+        {
+          name: 
+'vite:load-fallback',
+          load: { handler: 
+[AsyncFunction: handler] }
+        }
+      ]
+    },
+    ssr: {
+      define: undefined,
+      resolve: {
+        externalConditions: 
+[ 'node', 'module-sync' ],
+        extensions: [
+          '.mjs',  '.js',
+          '.mts',  '.ts',
+          '.jsx',  '.tsx',
+          '.json'
+        ],
+        dedupe: [],
+        noExternal: [ 
+'laravel-vite-plugin' ],
+        external: [],
+        preserveSymlinks: 
+false,
+        alias: [
+          { find: '@', 
+replacement: '/resources/js' 
+},
+          {
+            find: 
+/^\/?@vite\/env/,
+            replacement: '/@f
+s/C:/wamp64/www/Eventify/node
+_modules/vite/dist/client/env
+.mjs'
+          },
+          {
+            find: 
+/^\/?@vite\/client/,
+            replacement: '/@f
+s/C:/wamp64/www/Eventify/node
+_modules/vite/dist/client/cli
+ent.mjs'
+          }
+        ],
+        mainFields: [ 
+'module', 'jsnext:main', 
+'jsnext' ],
+        conditions: [ 
+'module', 'node', 
+'development|production' ],
+        builtins: [
+          '_http_agent',     
+    '_http_client',        
+'_http_common',
+          '_http_incoming',  
+    '_http_outgoing',      
+'_http_server',
+          '_stream_duplex',  
+    '_stream_passthrough', 
+'_stream_readable',
+          
+'_stream_transform',   
+'_stream_wrap',        
+'_stream_writable',
+          '_tls_common',     
+    '_tls_wrap',           
+'assert',
+          'assert/strict',   
+    'async_hooks',         
+'buffer',
+          'child_process',   
+    'cluster',             
+'console',
+          'constants',       
+    'crypto',              
+'dgram',
+          
+'diagnostics_channel', 
+'dns',                 
+'dns/promises',
+          'domain',          
+    'events',              
+'fs',
+          'fs/promises',     
+    'http',                
+'http2',
+          'https',           
+    'inspector',           
+'inspector/promises',
+          'module',          
+    'net',                 
+'os',
+          'path',            
+    'path/posix',          
+'path/win32',
+          'perf_hooks',      
+    'process',             
+'punycode',
+          'querystring',     
+    'readline',            
+'readline/promises',
+          'repl',            
+    'stream',              
+'stream/consumers',
+          'stream/promises', 
+    'stream/web',          
+'string_decoder',
+          'sys',             
+    'timers',              
+'timers/promises',
+          'tls',             
+    'trace_events',        
+'tty',
+          'url',             
+    'util',                
+'util/types',
+          'v8',              
+    'vm',                  
+'wasi',
+          'worker_threads',  
+    'zlib',                
+/^node:/,
+          /^bun:/
+        ]
+      },
+      keepProcessEnv: true,
+      consumer: 'server',
+      optimizeDeps: {
+        include: [],
+        exclude: [],
+        needsInterop: [],
+        extensions: [],
+        disabled: undefined,
+        holdUntilCrawlEnd: 
+true,
+        force: false,
+        
+ignoreOutdatedRequests: 
+false,
+        noDiscovery: true,
+        esbuildOptions: { 
+preserveSymlinks: false }
+      },
+      dev: {
+        warmup: [],
+        sourcemap: { js: 
+true },
+        sourcemapIgnoreList: 
+[Function: isInNodeModules],
+        
+preTransformRequests: false,
+        createEnvironment: 
+[Function: 
+defaultCreateDevEnvironment],
+        recoverable: false,
+        
+moduleRunnerTransform: true
+      },
+      build: {
+        target: [ 
+'chrome107', 'edge107', 
+'firefox104', 'safari16' ],
+        
+polyfillModulePreload: true,
+        modulePreload: { 
+polyfill: true },
+        outDir: 
+'public\\build',
+        assetsDir: 'assets',
+        assetsInlineLimit: 0,
+        sourcemap: false,
+        terserOptions: {},
+        rollupOptions: { 
+input: [ 
+'resources/css/app.css', 
+'resources/js/app.jsx' ] },
+        commonjsOptions: { 
+include: [ /node_modules/ ], 
+extensions: [ '.js', '.cjs' 
+] },
+        
+dynamicImportVarsOptions: { 
+warnOnError: true, exclude: 
+[ /node_modules/ ] },
+        write: true,
+        emptyOutDir: null,
+        copyPublicDir: true,
+        license: false,
+        manifest: 
+'manifest.json',
+        lib: false,
+        ssrManifest: false,
+        ssrEmitAssets: false,
+        
+reportCompressedSize: true,
+        
+chunkSizeWarningLimit: 500,
+        watch: null,
+        cssCodeSplit: true,
+        minify: false,
+        ssr: true,
+        emitAssets: true,
+        createEnvironment: 
+[Function: 
+createEnvironment],
+        cssTarget: [ 
+'chrome107', 'edge107', 
+'firefox104', 'safari16' ],
+        cssMinify: 'esbuild'
+      },
+      plugins: [
+        {
+          name: 
+'vite:build-metadata',
+          renderChunk: 
+[AsyncFunction: renderChunk]
+        },
+        {
+          name: 
+'vite:watch-package-data',
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          watchChange: 
+[Function: watchChange]
+        },
+        {
+          name: 'alias',
+          buildStart: 
+[AsyncFunction: buildStart],
+          resolveId: 
+[Function: resolveId]
+        },
+        {
+          name: 'vite:modulep
+reload-polyfill',
+          resolveId: {
+            filter: { id: /^v
+ite\/modulepreload\-polyfill$
+/ },
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: /^ 
+vite\/modulepreload\-polyfill
+\.js$/ },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 
+'vite:resolve',
+          resolveId: {
+            filter: { id: { 
+exclude: 
+/^(?:\0|\/?virtual:)/ } },
+            handler: 
+[AsyncFunction: handler]
+          },
+          load: {
+            filter: {
+              id: [
+                
+/^__vite\-browser\-external/,
+                /^__vite\-opt
+ional\-peer\-dep/
+              ]
+            },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 
+'vite:html-inline-proxy',
+          resolveId: {
+            filter: { id: 
+/[?&]html-proxy\b/ },
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: 
+/[?&]html-proxy\b/ },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 'vite:css',
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          load: {
+            filter: {
+              id: /\.(css|les
+s|sass|scss|styl|stylus|pcss|
+postcss|sss)(?:$|\?)/
+            },
+            handler: 
+[AsyncFunction: handler]
+          },
+          transform: {
+            filter: {
+              id: {
+                include: /\.(
+css|less|sass|scss|styl|stylu
+s|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  
+/[?&]commonjs-proxy/,
+                  /[?&](?:wor
+ker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:esbuild',
+          configureServer: 
+[Function: configureServer],
+          transform: 
+[AsyncFunction: transform]
+        },
+        {
+          name: 'vite:json',
+          transform: {
+            filter: {
+              id: {
+                include: /\.j
+son(?:$|\?)(?!commonjs-(?:pro
+xy|external))/,
+                exclude: /[?&
+](?:worker|sharedworker|raw|u
+rl)\b/
+              }
+            },
+            handler: 
+[Function: handler]
+          }
+        },
+        {
+          name: 
+'vite:wasm-helper',
+          resolveId: {
+            filter: { id: 
+/^ vite\/wasm\-helper\.js$/ 
+},
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: {
+              id: [
+                
+/^ vite\/wasm\-helper\.js$/,
+                
+/(?<![?#].*)\.wasm\?init/
+              ]
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:worker',
+          buildStart: 
+[Function: buildStart],
+          load: {
+            filter: { id: /(?
+:\?|&)(worker|sharedworker)(?
+:&|$)/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          transform: {
+            filter: { id: /(?
+:\?|&)worker_file&type=(\w+)(
+?:&|$)/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle],
+          watchChange: 
+[Function: watchChange]
+        },
+        {
+          name: 'vite:asset',
+          perEnvironmentStart
+EndDuringDev: true,
+          buildStart: 
+[Function: buildStart],
+          resolveId: { 
+handler: [Function: handler] 
+},
+          load: {
+            filter: { id: { 
+exclude: /^\0/ } },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle]
+        },
+        {
+          name: 
+'vite:wasm-fallback',
+          load: { filter: { 
+id: /\.wasm$/ }, handler: 
+[Function: handler] }
+        },
+        {
+          name: 
+'vite:define',
+          transform: { 
+handler: [AsyncFunction: 
+handler] }
+        },
+        {
+          name: 
+'vite:css-post',
+          renderStart: 
+[Function: renderStart],
+          transform: {
+            filter: {
+              id: {
+                include: /\.(
+css|less|sass|scss|styl|stylu
+s|pcss|postcss|sss)(?:$|\?)/,
+                exclude: [
+                  
+/[?&]commonjs-proxy/,
+                  /[?&](?:wor
+ker|sharedworker|raw|url)\b/
+                ]
+              }
+            },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[AsyncFunction: renderChunk],
+          augmentChunkHash: 
+[Function: augmentChunkHash],
+          generateBundle: 
+[AsyncFunction: 
+generateBundle]
+        },
+        {
+          name: 
+'vite:build-html',
+          transform: {
+            filter: { id: 
+/\.html$/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          generateBundle: 
+[AsyncFunction: 
+generateBundle]
+        },
+        {
+          name: 'vite:force-a
+md-wrap-require',
+          renderChunk: 
+[Function: renderChunk]
+        },
+        {
+          name: 'vite:force-s
+ystemjs-wrap-complete',
+          renderChunk: 
+[Function: renderChunk]
+        },
+        {
+          name: 
+'vite:prepare-out-dir',
+          options: 
+[Function: options],
+          renderStart: { 
+order: 'pre', handler: 
+[Function: handler] }
+        },
+        {
+          name: 'commonjs',
+          version: '29.0.0',
+          options: 
+[Function: options],
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          load: 
+[AsyncFunction: load],
+          
+shouldTransformCachedModule: 
+[Function: 
+shouldTransformCachedModule],
+          transform: 
+[Function: transform]
+        },
+        {
+          name: 
+'vite:data-uri',
+          buildStart: 
+[Function: buildStart],
+          resolveId: 
+[Function: resolveId],
+          load: [Function: 
+load]
+        },
+        {
+          name: 
+'vite:dynamic-import-vars',
+          resolveId: {
+            filter: { id: /^ 
+vite\/dynamic\-import\-helper
+\.js$/ },
+            handler: 
+[Function: handler]
+          },
+          load: {
+            filter: { id: /^ 
+vite\/dynamic\-import\-helper
+\.js$/ },
+            handler: 
+[Function: handler]
+          },
+          transform: {
+            filter: {
+              id: {
+                exclude: /^C:
+\\wamp64\\www\\Eventify\\node
+_modules\\vite\\dist\\client\
+\client\.mjs$/
+              },
+              code: 
+/\bimport\s*[(/]/
+            },
+            handler: 
+[AsyncFunction: handler]
+          }
+        },
+        {
+          name: 
+'vite:import-glob',
+          buildStart: 
+[Function: buildStart],
+          transform: {
+            filter: { code: 
+'import.meta.glob' },
+            handler: 
+[AsyncFunction: handler]
+          },
+          hotUpdate: 
+[Function: hotUpdate]
+        },
+        {
+          name: 'laravel',
+          enforce: 'post',
+          config: [Function: 
+config],
+          configResolved: 
+[Function: configResolved],
+          transform: 
+[Function: transform],
+          configureServer: 
+[Function: configureServer]
+        },
+        {
+          name: 
+'vite:build-import-analysis',
+          resolveId: {
+            filter: { id: /^ 
+vite\/preload\-helper\.js$/ 
+},
+            handler: 
+[Function: handler]
+          },
+[36mvite v7.3.1 [32mbuilding client environment for production...[36m[39m
+          load: {
+            filter: { id: /^ 
+vite\/preload\-helper\.js$/ 
+},
+            handler: 
+[Function: handler]
+          },
+          transform: {
+            filter: { code: 
+/import\s*\(/ },
+            handler: 
+[AsyncFunction: handler]
+          },
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle]
+        },
+        {
+          name: 
+'vite:esbuild-transpile',
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          renderChunk: 
+[AsyncFunction: renderChunk]
+        },
+        {
+          name: 
+'vite:license',
+          generateBundle: 
+[AsyncFunction: 
+generateBundle]
+        },
+        {
+          name: 
+'vite:manifest',
+          perEnvironmentStart
+EndDuringDev: true,
+          
+applyToEnvironment: 
+[Function: 
+applyToEnvironment],
+          buildStart: 
+[Function: buildStart],
+          generateBundle: 
+[Function: generateBundle]
+        },
+        {
+          name: 
+'vite:reporter',
+          sharedDuringBuild: 
+true,
+          perEnvironmentStart
+EndDuringDev: true,
+          transform: 
+[Function: transform],
+          buildStart: 
+[Function: buildStart],
+          buildEnd: 
+[Function: buildEnd],
+          renderStart: 
+[Function: renderStart],
+          renderChunk: 
+[Function: renderChunk],
+          generateBundle: 
+[Function: generateBundle],
+          writeBundle: 
+[AsyncFunction: writeBundle]
+        },
+        {
+          name: 
+'vite:load-fallback',
+          load: { handler: 
+[AsyncFunction: handler] }
+        }
+      ]
+    }
+  },
+  configFile: 'C:/wamp64/www/
+Eventify/vite.config.js',
+  configFileDependencies: [ '
+C:/wamp64/www/Eventify/vite.c
+onfig.js' ],
+  inlineConfig: {
+    root: undefined,
+    base: undefined,
+    mode: undefined,
+    configFile: undefined,
+    configLoader: undefined,
+    logLevel: undefined,
+    clearScreen: undefined,
+    build: {}
+  },
+  root: 
+'C:/wamp64/www/Eventify',
+  decodedBase: '/build/',
+  rawBase: '/build/',
+  cacheDir: 'C:/wamp64/www/Ev
+entify/node_modules/.vite',
+  command: 'build',
+  mode: 'production',
+  isWorker: false,
+  mainConfig: null,
+  bundleChain: [],
+  isProduction: true,
+  css: {
+    transformer: 'postcss',
+    preprocessorMaxWorkers: 
+true,
+    devSourcemap: false
+  },
+  json: { namedExports: 
+true, stringify: 'auto' },
+  esbuild: { jsxDev: false, 
+charset: 'utf8', 
+legalComments: 'none' },
+  builder: undefined,
+  preview: {
+    port: 4173,
+    strictPort: false,
+    host: undefined,
+    allowedHosts: [
+      '__laravel_vite_placeho
+lder__.test',
+      '__laravel_vite_placeho
+lder__.test'
+    ],
+    https: undefined,
+    open: false,
+    proxy: undefined,
+    cors: {
+      origin: [
+        /^https?:\/\/(?:(?:[^
+:]+\.)?localhost|127\.0\.0\.1
+|\[::1\])(?::\d+)?$/,
+        'https://gabriel-imag
+ination-strengths-jesse.trycl
+oudflare.com',
+        /^https?:\/\/.*\.test
+(:\d+)?$/
+      ]
+    },
+    headers: {}
+  },
+  envDir: 
+'C:/wamp64/www/Eventify',
+  env: {
+    VITE_APP_NAME: 
+'Eventify',
+    BASE_URL: '/build/',
+    MODE: 'production',
+    DEV: false,
+    PROD: true
+  },
+  assetsInclude: [Function: 
+assetsInclude],
+  logger: {
+    hasWarned: false,
+    info: [Function: info],
+    warn: [Function: warn],
+    warnOnce: [Function: 
+warnOnce],
+    error: [Function: error],
+    clearScreen: [Function: 
+clearScreen],
+    hasErrorLogged: 
+[Function: hasErrorLogged]
+  },
+  packageCache: Map(1) {
+    'fnpd_C:/wamp64/www/Event
+ify' => {
+      dir: 
+'C:/wamp64/www/Eventify',
+      data: {
+        '$schema': 'https://w
+ww.schemastore.org/package.js
+on',
+        private: true,
+        type: 'module',
+        scripts: { dev: 
+'vite', build: 'vite build' 
+},
+        devDependencies: {
+          
+'@headlessui/react': 
+'^2.0.0',
+          
+'@inertiajs/react': '^2.0.0',
+          
+'@tailwindcss/forms': 
+'^0.5.3',
+          
+'@vitejs/plugin-react': 
+'^4.2.0',
+          autoprefixer: 
+'^10.4.12',
+          axios: '^1.11.0',
+          concurrently: 
+'^9.0.1',
+          
+'laravel-vite-plugin': 
+'^2.0.0',
+          postcss: '^8.4.31',
+          react: '^18.2.0',
+          'react-dom': 
+'^18.2.0',
+          tailwindcss: 
+'^3.2.1',
+          vite: '^7.0.7'
+        },
+        dependencies: {
+          
+'@tailwindcss/typography': 
+'^0.5.19',
+          '@tiptap/react': 
+'^3.16.0',
+          
+'@tiptap/starter-kit': 
+'^3.16.0',
+          
+'@yudiel/react-qr-scanner': 
+'^2.5.0',
+          'canvas-confetti': 
+'^1.9.4',
+          
+'class-variance-authority': 
+'^0.7.1',
+          classnames: 
+'^2.5.1',
+          clsx: '^2.1.1',
+          'date-fns': 
+'^4.1.0',
+          'framer-motion': 
+'^12.26.2',
+          gsap: '^3.14.2',
+          leaflet: '^1.9.4',
+          'lucide-react': 
+'^0.562.0',
+          'maplibre-gl': 
+'^5.16.0',
+          
+'react-day-picker': 
+'^9.13.0',
+          'react-leaflet': 
+'^4.2.1',
+          
+'react-masonry-css': 
+'^1.0.16',
+          recharts: '^3.6.0',
+          'tailwind-merge': 
+'^3.4.0',
+          
+'tailwindcss-animate': 
+'^1.0.7'
+        }
+      },
+      hasSideEffects: 
+[Function: hasSideEffects],
+      setResolvedCache: 
+[Function: setResolvedCache],
+      getResolvedCache: 
+[Function: getResolvedCache]
+    },
+    set: [Function 
+(anonymous)]
+  },
+  worker: { format: 'iife', 
+plugins: '() => plugins', 
+rollupOptions: {} },
+  appType: 'spa',
+  experimental: {
+    
+importGlobRestoreExtension: 
+false,
+    renderBuiltUrl: 
+undefined,
+    hmrPartialAccept: false
+  },
+  future: undefined,
+  optimizeDeps: {
+    include: [],
+    exclude: [],
+    needsInterop: [],
+    extensions: [],
+    disabled: undefined,
+    holdUntilCrawlEnd: true,
+    force: false,
+    ignoreOutdatedRequests: 
+false,
+    noDiscovery: false,
+    esbuildOptions: { 
+preserveSymlinks: false }
+  },
+  dev: {
+    warmup: [],
+    sourcemap: { js: true },
+    sourcemapIgnoreList: 
+[Function: isInNodeModules],
+    preTransformRequests: 
+false,
+    createEnvironment: 
+[Function: 
+defaultCreateDevEnvironment],
+    recoverable: false,
+    moduleRunnerTransform: 
+false
+  },
+  webSocketToken: 
+'8hhV_jD8xsx9',
+  getSortedPlugins: 
+[Function: getSortedPlugins],
+  getSortedPluginHooks: 
+[Function: 
+getSortedPluginHooks],
+  createResolver: [Function: 
+createResolver],
+  fsDenyGlob: [Function: 
+arrayMatcher],
+  safeModulePaths: Set(0) {},
+  [Symbol(vite:resolved-confi
+g)]: true
+}
+transforming...
+[32mΓ£ô[39m 45 modules transformed.
+[31mΓ£ù[39m Build failed 
+in 4.09s
+[31merror during build:
+[31mCould not resolve "./Par
+tials/UpdateProfileInformatio
+nForm" from "resources/js/Pag
+es/Profile/Edit.jsx"[31m
+file: [36mC:/wamp64/www/Even
+tify/resources/js/Pages/Profi
+le/Edit.jsx[31m
+    at getRollupError (file:/
+//C:/wamp64/www/Eventify/node
+_modules/rollup/dist/es/share
+d/parseAst.js:400:41)
+    at error (file:///C:/wamp
+64/www/Eventify/node_modules/
+rollup/dist/es/shared/parseAs
+t.js:396:42)
+    at ModuleLoader.handleInv
+alidResolvedId (file:///C:/wa
+mp64/www/Eventify/node_module
+s/rollup/dist/es/shared/node-
+entry.js:21666:24)
+    at file:///C:/wamp64/www/
+Eventify/node_modules/rollup/
+dist/es/shared/node-entry.js:
+21626:26[39m

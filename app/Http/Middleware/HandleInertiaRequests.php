@@ -32,8 +32,9 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'auth' => [
-                'user' => $request->user(),
+                'user' => $request->user() ? $request->user()->load('role') : null,
                 'unread_messages_count' => $request->user() ? \App\Models\Message::where('receiver_id', $request->user()->id)->where('is_read', false)->count() : 0,
+                'unread_notifications_count' => $request->user() ? $request->user()->unreadNotifications->count() : 0,
             ],
             'flash' => [
                 'success' => $request->session()->get('success'),

@@ -25,6 +25,8 @@ class Event extends Model
         'early_bird_price',
         'early_bird_deadline',
         'early_bird_limit',
+        'latitude',
+        'longitude',
     ];
 
     protected $casts = [
@@ -76,5 +78,12 @@ class Event extends Model
     public function getRouteKeyName()
     {
         return 'slug';
+    }
+
+    public function staff()
+    {
+        return $this->belongsToMany(User::class, 'event_staff')
+            ->withPivot(['role', 'can_scan', 'can_manage_lost_found', 'is_active'])
+            ->withTimestamps();
     }
 }

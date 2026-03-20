@@ -24,6 +24,11 @@ class User extends Authenticatable
         'role_id',
         'avatar',
         'status',
+        'bio',
+        'brand_color',
+        'cover_photo',
+        'website_url',
+        'social_links',
     ];
 
     /**
@@ -92,5 +97,59 @@ class User extends Authenticatable
     public function reviews()
     {
         return $this->hasMany(Review::class);
+    }
+
+    public function followers()
+    {
+        return $this->belongsToMany(User::class, 'follows', 'organizer_id', 'participant_id');
+    }
+
+    public function following()
+    {
+        return $this->belongsToMany(User::class, 'follows', 'participant_id', 'organizer_id');
+    }
+
+    public function isFollowing($userId)
+    {
+        return $this->following()->where('organizer_id', $userId)->exists();
+    }
+
+    public function isStaff()
+    {
+        return $this->role && $this->role->name === 'staff';
+    }
+
+    /**
+     * Events this user is assigned to as staff
+     */
+    public function assignedEvents()
+    {
+        return $this->belongsToMany(Event::class, 'event_staff')
+            ->withPivot(['role', 'can_scan', 'can_manage_lost_found', 'is_active'])
+            ->withTimestamps();
+    }
+
+    /**
+     * Check if staff can scan for a specific event
+     */
+    public function canScanEvent($eventId)
+    {
+        return $this->assignedEvents()
+            ->where('event_id', $eventId)
+            ->wherePivot('can_scan', true)
+            ->wherePivot('is_active', true)
+            ->exists();
+    }
+
+    /**
+     * Check if staff can manage lost & found for a specific event
+     */
+    public function canManageLostFound($eventId)
+    {
+        return $this->assignedEvents()
+            ->where('event_id', $eventId)
+            ->wherePivot('can_manage_lost_found', true)
+            ->wherePivot('is_active', true)
+            ->exists();
     }
 }

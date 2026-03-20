@@ -11,6 +11,7 @@ class Message extends Model
         'receiver_id',
         'event_id',
         'content',
+        'image_path',
         'is_read',
     ];
 

@@ -78,6 +78,8 @@ class EventsController extends Controller
             'early_bird_price' => 'nullable|required_if:is_early_bird,true|numeric|min:0',
             'early_bird_deadline' => 'nullable|required_if:is_early_bird,true|date',
             'early_bird_limit' => 'nullable|required_if:is_early_bird,true|integer|min:1',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
         ]);
 
         $validated['slug'] = Str::slug($validated['title']) . '-' . Str::random(5);
@@ -129,10 +131,14 @@ class EventsController extends Controller
     {
         $event->increment('views');
         
+        $organizer = $event->organizer->loadCount('followers');
+        
         return Inertia::render('Events/Show', [
-            'event' => $event->load(['category', 'organizer', 'ticketTypes', 'reviews.user']),
+            'event' => $event->load(['category', 'ticketTypes', 'reviews.user']),
+            'organizer' => $organizer,
             'isRegistered' => Auth::check() ? $event->registrations()->where('user_id', Auth::id())->exists() : false,
             'isWishlisted' => Auth::check() ? $event->wishlists()->where('user_id', Auth::id())->exists() : false,
+            'isFollowing' => Auth::check() ? Auth::user()->isFollowing($organizer->id) : false,
         ]);
     }
 
@@ -160,6 +166,8 @@ class EventsController extends Controller
             'max_participants' => 'required|integer|min:1',
             'category_id' => 'required|exists:categories,id',
             'image' => 'nullable|image|max:2048',
+            'latitude' => 'nullable|numeric|between:-90,90',
+            'longitude' => 'nullable|numeric|between:-180,180',
         ]);
 
         if ($request->hasFile('image')) {
@@ -194,7 +202,15 @@ class EventsController extends Controller
         
         $event->update(['status' => 'approved']);
 
-        return back()->with('success', 'Event approved successfully.');
+        // Notify followers
+        $organizer = $event->organizer;
+        $followers = $organizer->followers;
+        
+        foreach ($followers as $follower) {
+            $follower->notify(new \App\Notifications\EventPublished($event));
+        }
+
+        return back()->with('success', 'Event approved successfully. Followers notified.');
     }
 
     public function reject(Event $event)

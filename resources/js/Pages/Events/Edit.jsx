@@ -4,6 +4,13 @@ import AuthenticatedLayout from '@/Layouts/AuthenticatedLayout';
 import GlassCard from '@/Components/GlassCard';
 import { Image as ImageIcon, Sparkles, Save, ArrowLeft, Calendar, MapPin, Users, Zap, ShieldCheck, AlertCircle, Send, ArrowRight } from 'lucide-react';
 
+import LocationPicker from '@/Components/LocationPicker';
+import TextInput from '@/Components/TextInput';
+import Select from '@/Components/Select';
+import TextArea from '@/Components/TextArea';
+import InputLabel from '@/Components/InputLabel';
+import InputError from '@/Components/InputError';
+
 export default function Edit({ auth, event, categories }) {
     const [step, setStep] = useState(1);
     const [previewUrl, setPreviewUrl] = useState(event.image_path ? `/storage/${event.image_path}` : null);
@@ -16,6 +23,8 @@ export default function Edit({ auth, event, categories }) {
         start_time: event.start_time,
         end_time: event.end_time,
         location: event.location,
+        latitude: event.latitude || '',
+        longitude: event.longitude || '',
         max_participants: event.max_participants || '',
         category_id: event.category_id,
         image: null,
@@ -31,6 +40,15 @@ export default function Edit({ auth, event, categories }) {
         }
     };
 
+    const handleLocationSelect = (locationData) => {
+        setData(prev => ({
+            ...prev,
+            latitude: locationData.lat,
+            longitude: locationData.lng,
+            location: locationData.address
+        }));
+    };
+
     const handleSubmit = (e) => {
         e.preventDefault();
         post(route('events.update', event.slug), {
@@ -39,7 +57,7 @@ export default function Edit({ auth, event, categories }) {
                 console.error('Temporal Distortion Detected:', err);
                 const firstErrorField = Object.keys(err)[0];
                 if (['title', 'image'].includes(firstErrorField)) setStep(1);
-                else if (['date', 'start_time', 'end_time', 'location'].includes(firstErrorField)) setStep(2);
+                else if (['date', 'start_time', 'end_time', 'location', 'latitude'].includes(firstErrorField)) setStep(2);
                 else setStep(3);
             }
         });
@@ -66,7 +84,7 @@ export default function Edit({ auth, event, categories }) {
                     </div>
                     <div className="flex gap-2">
                         {[1, 2, 3].map(i => (
-                            <div key={i} className={`w-8 h-1 rounded-full transition-all duration-500 ${step >= i ? 'bg-indigo-500 shadow-[0_0_10px_rgba(79,70,229,0.5)]' : 'bg-white/10'}`} />
+                            <div key={i} className={`w-8 h-1 rounded-full transition-all duration-500 ${step >= i ? 'bg-violet-500 shadow-[0_0_10px_rgba(139,92,246,0.5)]' : 'bg-white/10'}`} />
                         ))}
                     </div>
                 </div>
@@ -87,13 +105,13 @@ export default function Edit({ auth, event, categories }) {
                     {/* Form Side */}
                     <div className="lg:col-span-3 space-y-8 animate-in slide-in-from-left duration-700">
                         <GlassCard className={`p-10 border-white/5 relative overflow-hidden transition-all duration-500 ${hasErrorsInStep(['title', 'description', 'date', 'start_time', 'end_time', 'location', 'max_participants', 'category_id', 'image']) ? 'border-red-500/30' : ''}`}>
-                            <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 blur-[40px] rounded-full" />
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-violet-500/5 blur-[40px] rounded-full" />
 
                             {step === 1 && (
                                 <div className="space-y-8 animate-in fade-in zoom-in-95 duration-500">
                                     <div className="flex items-center gap-4 mb-8">
-                                        <div className="w-12 h-12 bg-indigo-500/10 rounded-2xl flex items-center justify-center border border-indigo-500/20">
-                                            <Zap className="text-indigo-400 w-6 h-6" />
+                                        <div className="w-12 h-12 bg-violet-500/10 rounded-2xl flex items-center justify-center border border-violet-500/20">
+                                            <Zap className="text-violet-400 w-6 h-6" />
                                         </div>
                                         <div>
                                             <h3 className="text-xl font-black text-white uppercase tracking-tight">Stage 01: Refine Concept</h3>
@@ -102,21 +120,22 @@ export default function Edit({ auth, event, categories }) {
                                     </div>
 
                                     <div className="space-y-6">
-                                        <div>
-                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Exp Title</label>
-                                            <input
+                                        <div className="space-y-2">
+                                            <InputLabel htmlFor="title" value="Exp Title" />
+                                            <TextInput
+                                                id="title"
                                                 type="text"
-                                                className={`glass-input w-full h-14 text-white font-bold placeholder:text-slate-700 ${errors.title ? 'border-red-500/50' : ''}`}
+                                                className="w-full"
                                                 placeholder="e.g. CYBER-TECH SUMMIT 2026"
                                                 value={data.title}
                                                 onChange={e => setData('title', e.target.value)}
                                             />
-                                            {errors.title && <p className="text-red-500 text-[9px] font-bold mt-2 uppercase tracking-widest flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.title}</p>}
+                                            <InputError message={errors.title} />
                                         </div>
 
-                                        <div>
-                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Modify Visual Uplink</label>
-                                            <div className={`relative group overflow-hidden rounded-2xl border-2 border-dashed border-white/5 hover:border-indigo-500/30 transition-all aspect-video flex items-center justify-center bg-white/5 cursor-pointer ${errors.image ? 'border-red-500/50' : ''}`}>
+                                        <div className="space-y-2">
+                                            <InputLabel value="Modify Visual Uplink" />
+                                            <div className={`relative group overflow-hidden rounded-2xl border-2 border-dashed border-white/5 hover:border-violet-500/30 transition-all aspect-video flex items-center justify-center bg-white/5 cursor-pointer ${errors.image ? 'border-red-500/50' : ''}`}>
                                                 {previewUrl ? (
                                                     <img src={previewUrl} className="absolute inset-0 w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" />
                                                 ) : (
@@ -127,11 +146,11 @@ export default function Edit({ auth, event, categories }) {
                                                 )}
                                                 <input type="file" onChange={handleImageChange} className="absolute inset-0 opacity-0 cursor-pointer z-10" />
                                             </div>
-                                            {errors.image && <p className="text-red-500 text-[9px] font-bold mt-2 uppercase tracking-widest flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.image}</p>}
-                                            <p className="text-[9px] text-slate-600 mt-2 uppercase tracking-widest">Leave empty to keep current uplink.</p>
+                                            <InputError message={errors.image} />
+                                            <p className="text-[9px] text-slate-600 mt-2 uppercase tracking-widest ml-1">Leave empty to keep current uplink.</p>
                                         </div>
 
-                                        <button type="button" onClick={nextStep} className="btn-premium w-full py-5 flex items-center justify-center gap-3 uppercase font-black text-xs tracking-[0.2em] shadow-indigo-500/20">
+                                        <button type="button" onClick={nextStep} className="btn-premium w-full py-5 flex items-center justify-center gap-3 uppercase font-black text-xs tracking-[0.2em] shadow-violet-500/20">
                                             Next Sequence <ArrowRight className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -167,11 +186,19 @@ export default function Edit({ auth, event, categories }) {
                                             {errors.end_time && <p className="text-red-500 text-[9px] font-bold mt-2 uppercase tracking-widest flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.end_time}</p>}
                                         </div>
                                         <div className="col-span-2">
-                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Geo-Location</label>
-                                            <input type="text" className={`glass-input w-full h-14 ${errors.location ? 'border-red-500/50' : ''}`} placeholder="CITY, COUNTRY or VIRTUAL LINK" value={data.location} onChange={e => setData('location', e.target.value)} />
+                                            <label className="block text-slate-500 text-[10px] font-black uppercase tracking-widest mb-3">Geo-Location & Map Pin</label>
+
+                                            <LocationPicker
+                                                latitude={data.latitude}
+                                                longitude={data.longitude}
+                                                address={data.location}
+                                                onLocationSelect={handleLocationSelect}
+                                                onAddressChange={(val) => setData('location', val)}
+                                                error={errors.location || errors.latitude}
+                                            />
                                             {errors.location && <p className="text-red-500 text-[9px] font-bold mt-2 uppercase tracking-widest flex items-center gap-1"><AlertCircle className="w-3 h-3" /> {errors.location}</p>}
                                         </div>
-                                        <button type="button" onClick={nextStep} className="col-span-2 btn-premium py-5 flex items-center justify-center gap-3 uppercase font-black text-xs tracking-[0.2em] shadow-indigo-500/20">
+                                        <button type="button" onClick={nextStep} className="col-span-2 btn-premium py-5 flex items-center justify-center gap-3 uppercase font-black text-xs tracking-[0.2em] shadow-violet-500/20">
                                             Final Sync <ArrowRight className="w-4 h-4" />
                                         </button>
                                     </div>
@@ -217,7 +244,7 @@ export default function Edit({ auth, event, categories }) {
                                                         setData('description', `UPDATED EXPERIENCE: ${data.title || 'PROTOCOL'}\n\nOur journey continues with enhanced parameters for excellence. Join us as we explore the new boundaries of innovation. \n\nKEY UPDATES:\n- Strategic Synthesis\n- Advanced Networking Nodes\n- Interactive Synthesis\n\nConfirm your admission now. #Eventify #Nexus #Updated`);
                                                     }, 1500);
                                                 }}
-                                                className="absolute bottom-4 right-4 text-indigo-400 p-2 bg-indigo-500/10 rounded-lg border border-indigo-500/20 hover:text-white transition-colors"
+                                                className="absolute bottom-4 right-4 text-violet-400 p-2 bg-violet-500/10 rounded-lg border border-violet-500/20 hover:text-white transition-colors"
                                             >
                                                 <Sparkles className="w-4 h-4" />
                                             </button>
@@ -226,7 +253,7 @@ export default function Edit({ auth, event, categories }) {
                                         <button
                                             type="submit"
                                             disabled={processing}
-                                            className="col-span-2 btn-premium w-full py-6 flex items-center justify-center gap-4 uppercase font-black text-sm tracking-[0.3em] bg-gradient-to-r from-emerald-600 to-indigo-700 shadow-[0_20px_40px_rgba(16,185,129,0.3)]"
+                                            className="col-span-2 btn-premium w-full py-6 flex items-center justify-center gap-4 uppercase font-black text-sm tracking-[0.3em] bg-gradient-to-r from-emerald-600 to-violet-700 shadow-[0_20px_40px_rgba(16,185,129,0.3)]"
                                         >
                                             {processing ? 'SYNCING...' : <><Save className="w-5 h-5" /> Commit Modifications</>}
                                         </button>
@@ -239,7 +266,7 @@ export default function Edit({ auth, event, categories }) {
                     {/* Preview Side */}
                     <div className="lg:col-span-2 space-y-6 lg:sticky lg:top-24 animate-in slide-in-from-right duration-700">
                         <h4 className="text-[10px] font-black text-slate-600 uppercase tracking-[0.4em] px-4">Instant Preview</h4>
-                        <GlassCard className="p-0 overflow-hidden border-indigo-500/30">
+                        <GlassCard className="p-0 overflow-hidden border-violet-500/30">
                             <div className="h-56 relative bg-slate-900">
                                 {previewUrl ? (
                                     <img src={previewUrl} className="w-full h-full object-cover" />
@@ -249,7 +276,7 @@ export default function Edit({ auth, event, categories }) {
                                     </div>
                                 )}
                                 <div className="absolute top-4 left-4">
-                                    <span className="px-3 py-1 bg-indigo-500/90 text-white text-[8px] font-black uppercase rounded-full">
+                                    <span className="px-3 py-1 bg-violet-500/90 text-white text-[8px] font-black uppercase rounded-full">
                                         {categories.find(c => c.id == data.category_id)?.name || 'Protocol'}
                                     </span>
                                 </div>
@@ -258,15 +285,15 @@ export default function Edit({ auth, event, categories }) {
                                 <h3 className="text-2xl font-black text-white uppercase tracking-tight line-clamp-1">{data.title || 'EXP_TITLE_NULL'}</h3>
                                 <div className="space-y-3">
                                     <div className="flex items-center gap-3 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
-                                        <Calendar className="w-3.5 h-3.5 text-indigo-500" />
+                                        <Calendar className="w-3.5 h-3.5 text-violet-500" />
                                         {data.date || 'TBD'}
                                     </div>
                                     <div className="flex items-center gap-3 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
-                                        <MapPin className="w-3.5 h-3.5 text-indigo-500" />
+                                        <MapPin className="w-3.5 h-3.5 text-violet-500" />
                                         {data.location || 'THE NEXUS'}
                                     </div>
                                     <div className="flex items-center gap-3 text-slate-500 text-[10px] font-bold uppercase tracking-widest">
-                                        <Users className="w-3.5 h-3.5 text-indigo-500" />
+                                        <Users className="w-3.5 h-3.5 text-violet-500" />
                                         {data.max_participants || '0'} Capacity
                                     </div>
                                 </div>
@@ -280,7 +307,7 @@ export default function Edit({ auth, event, categories }) {
                         </GlassCard>
 
                         <div className="bg-white/5 border border-white/5 p-6 rounded-[2rem] flex items-center gap-4">
-                            <Zap className="w-6 h-6 text-indigo-400 animate-pulse" />
+                            <Zap className="w-6 h-6 text-violet-400 animate-pulse" />
                             <p className="text-[10px] text-slate-500 leading-relaxed font-medium">
                                 Modification Log: All changes are tracked in the <span className="text-white">Nexus Registry</span>. Ensure precision during recalibration.
                             </p>

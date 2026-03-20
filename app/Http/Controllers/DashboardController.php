@@ -24,6 +24,10 @@ class DashboardController extends Controller
             return $this->organizerDashboard($user);
         }
 
+        if ($user->isStaff()) {
+            return redirect()->route('staff.dashboard');
+        }
+
         return $this->participantDashboard($user);
     }
 
@@ -95,6 +99,8 @@ class DashboardController extends Controller
 
     private function participantDashboard($user)
     {
+        $followedOrganizerIds = $user->following()->pluck('organizer_id');
+
         return Inertia::render('Dashboard/Participant', [
             'myRegistrations' => Registration::with(['event.category', 'event.organizer', 'ticketType'])
                 ->where('user_id', $user->id)
@@ -106,6 +112,13 @@ class DashboardController extends Controller
                     ->whereHas('event', fn($q) => $q->where('date', '>=', now()))->count(),
             ],
             'suggestedEvents' => Event::with('category')->where('status', 'approved')->latest()->limit(3)->get(),
+            'followedOrganizers' => $user->following()->withCount('followers')->get(),
+            'followedEvents' => Event::with(['category', 'organizer'])
+                ->whereIn('organizer_id', $followedOrganizerIds)
+                ->where('status', 'approved')
+                ->latest()
+                ->limit(5)
+                ->get(),
         ]);
     }
 }

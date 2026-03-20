@@ -81,17 +81,17 @@ export default function ScannerPage() {
     };
 
     return (
-        <div className="min-h-screen bg-black text-white relative overflow-hidden font-sans selection:bg-indigo-500/30">
+        <div className="min-h-screen bg-black text-white relative overflow-hidden font-sans selection:bg-cyan-500/30">
             <Head title="Kiosk Scanner" />
 
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-indigo-900/20 via-black to-black" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-cyan-900/20 via-black to-black" />
 
             <div className="absolute top-0 left-0 right-0 p-6 flex justify-between items-center z-20 bg-gradient-to-b from-black/80 to-transparent">
                 <button onClick={() => window.history.back()} className="p-2 bg-white/10 rounded-full backdrop-blur-md border border-white/10 active:scale-95 transition-transform">
                     <ArrowLeft className="w-6 h-6 text-white" />
                 </button>
                 <div className="flex flex-col items-center">
-                    <span className="text-xs font-bold tracking-[0.2em] text-indigo-400 uppercase">Eventify Kiosk</span>
+                    <span className="text-xs font-bold tracking-[0.2em] text-cyan-400 uppercase">Eventify Kiosk</span>
                     <span className="text-sm font-medium text-white/60">Entrance A</span>
                 </div>
                 <div className="flex items-center gap-2 px-3 py-1 bg-white/10 rounded-full border border-white/10 backdrop-blur-md">
@@ -131,10 +131,10 @@ export default function ScannerPage() {
                         {/* Overlay UI */}
                         <div className="absolute inset-0 z-10 pointer-events-none">
                             {/* Corner Guides */}
-                            <div className="absolute top-4 left-4 w-12 h-12 border-l-4 border-t-4 border-indigo-500 rounded-tl-xl" />
-                            <div className="absolute top-4 right-4 w-12 h-12 border-r-4 border-t-4 border-indigo-500 rounded-tr-xl" />
-                            <div className="absolute bottom-4 left-4 w-12 h-12 border-l-4 border-b-4 border-indigo-500 rounded-bl-xl" />
-                            <div className="absolute bottom-4 right-4 w-12 h-12 border-r-4 border-b-4 border-indigo-500 rounded-br-xl" />
+                            <div className="absolute top-4 left-4 w-12 h-12 border-l-4 border-t-4 border-cyan-500 rounded-tl-xl" />
+                            <div className="absolute top-4 right-4 w-12 h-12 border-r-4 border-t-4 border-cyan-500 rounded-tr-xl" />
+                            <div className="absolute bottom-4 left-4 w-12 h-12 border-l-4 border-b-4 border-cyan-500 rounded-bl-xl" />
+                            <div className="absolute bottom-4 right-4 w-12 h-12 border-r-4 border-b-4 border-cyan-500 rounded-br-xl" />
 
                             {/* Scan Line */}
                             {isScanning && (
@@ -142,7 +142,7 @@ export default function ScannerPage() {
                                     initial={{ top: "10%" }}
                                     animate={{ top: "90%" }}
                                     transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                                    className="absolute left-4 right-4 h-0.5 bg-indigo-500 shadow-[0_0_20px_rgba(99,102,241,1)]"
+                                    className="absolute left-4 right-4 h-0.5 bg-cyan-500 shadow-[0_0_20px_rgba(99,102,241,1)]"
                                 />
                             )}
                         </div>
@@ -193,10 +193,11 @@ export default function ScannerPage() {
 
             <div className="absolute bottom-0 left-0 right-0 p-8 flex justify-center pb-12 bg-gradient-to-t from-black/90 to-transparent z-20">
                 <div className="glass-premium px-8 py-3 flex items-center gap-4 rounded-full">
-                    <span className="text-xs font-bold text-indigo-300 uppercase tracking-wider">Total Scanned</span>
+                    <span className="text-xs font-bold text-cyan-300 uppercase tracking-wider">Total Scanned</span>
                     <span className="text-xl font-black text-white">{scanCount}</span>
                 </div>
             </div>
         </div>
     );
 }
+

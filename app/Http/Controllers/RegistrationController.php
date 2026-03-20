@@ -9,9 +9,14 @@ use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Support\Str;
 use Inertia\Inertia;
+use Illuminate\Support\Facades\Mail;
+use App\Mail\TicketPurchased;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class RegistrationController extends Controller
 {
+    use \Illuminate\Foundation\Validation\ValidatesRequests;
+
     public function store(Request $request, Event $event)
     {
         $request->validate([
@@ -46,6 +51,14 @@ class RegistrationController extends Controller
         $ticketType->increment('sold');
         $event->increment('current_participants');
 
+        // Send Ticket Email
+        try {
+            Mail::to(Auth::user())->send(new TicketPurchased($registration));
+        } catch (\Exception $e) {
+            // Log error but don't stop flow
+            \Illuminate\Support\Facades\Log::error('Failed to send ticket email: ' . $e->getMessage());
+        }
+
         return redirect()->route('dashboard')->with('success', 'Registration successful! Your ticket is ready.');
     }
 
@@ -70,5 +83,21 @@ class RegistrationController extends Controller
             'user' => $registration->user->name,
             'event' => $registration->event->title
         ]);
+    }
+
+    public function downloadTicket(Registration $registration)
+    {
+        // Ensure user owns this ticket or is admin
+        if (Auth::id() !== $registration->user_id && !Auth::user()->isAdmin()) {
+            abort(403);
+        }
+
+        $pdf = Pdf::loadView('pdfs.ticket', [
+            'registration' => $registration,
+            'event' => $registration->event,
+            'user' => $registration->user,
+        ]);
+
+        return $pdf->download('Eventify-Ticket-' . $registration->event->slug . '.pdf');
     }
 }

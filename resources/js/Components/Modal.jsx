@@ -1,3 +1,4 @@
+import React from 'react';
 import {
     Dialog,
     DialogPanel,
@@ -10,7 +11,7 @@ export default function Modal({
     show = false,
     maxWidth = '2xl',
     closeable = true,
-    onClose = () => {},
+    onClose = () => { },
 }) {
     const close = () => {
         if (closeable) {

@@ -1,3 +1,5 @@
+import React from 'react';
+
 export default function InputLabel({
     value,
     className = '',
@@ -8,7 +10,7 @@ export default function InputLabel({
         <label
             {...props}
             className={
-                `block text-sm font-medium text-gray-700 ` +
+                `block text-[10px] font-black uppercase tracking-[0.2em] text-slate-400 mb-2.5 ml-1 ` +
                 className
             }
         >

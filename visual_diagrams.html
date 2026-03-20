@@ -1,0 +1,14 @@
+{
+  "ArtifactMetadata": {
+    "ArtifactType": "other",
+    "Summary": "Une page HTML interactive utilisant Mermaid.js pour visualiser les diagrammes d'architecture directement dans le navigateur.",
+    "SourceID": "visualizer-tool"
+  },
+  "TargetFile": "c:/wamp64/www/Eventify/visual_diagrams.html",
+  "Overwrite": true,
+  "Complexity": 3,
+  "Description": "Création d'un visualiseur HTML local pour les diagrammes.",
+  "EmptyFile": false,
+  "CodeContent": "
+  <!DOCTYPE html>\n<html lang=\"fr\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Eventify - Architecture Visuelle</title>\n    <script src=\"https://cdn.jsdelivr.net/npm/mermaid/dist/mermaid.min.js\"></script>\n    <link href=\"https://fonts.googleapis.com/css2?family=Inter:wght@400;900&display=swap\" rel=\"stylesheet\">\n    <style>\n        body { \n            font-family: 'Inter', sans-serif; \n            background: #050508; \n            color: white; \n            padding: 50px; \n            text-align: center;\n        }\n        .container { \n            max-width: 1000px; \n            margin: 0 auto; \n            background: rgba(255,255,255,0.03);\n            padding: 40px;\n            border-radius: 30px;\n            border: 1px solid rgba(255,45,85,0.1);\n            margin-bottom: 50px;\n            box-shadow: 0 20px 50px rgba(0,0,0,0.5);\n        }\n        h1 { color: #ff2d55; letter-spacing: -2px; font-weight: 900; font-size: 3rem; margin-bottom: 50px; }\n        h2 { color: rgba(255,255,255,0.5); font-size: 1rem; text-transform: uppercase; letter-spacing: 5px; margin-bottom: 30px; }\n        .mermaid { background: white; padding: 20px; border-radius: 20px; }\n    </style>\n    <script>\n        mermaid.initialize({ startOnLoad: true, theme: 'neutral' });\n    </script>\n</head>\n<body>\n    <h1>EVENTIFY ARCHITECTURE</h1>\n\n    <div class=\"container\">\n        <h2>1. Cas d'Utilisation</h2>\n        <div class=\"mermaid\">\n        graph TD\n            subgraph Utilisateurs\n                P(Participant)\n                O(Organisateur)\n                A(Admin)\n            end\n            subgraph Eventify\n                UC1(Recherche Events)\n                UC2(Réservation QR)\n                UC3(Gestion Events)\n                UC4(Approbation Admin)\n            end\n            P --> UC1\n            P --> UC2\n            O --> UC3\n            A --> UC4\n            A -.-> O\n        </div>\n    </div>\n\n    <div class=\"container\">\n        <h2>2. Structure des Données</h2>\n        <div class=\"mermaid\">\n        classDiagram\n            User \"1\" --* \"*\" Event\n            Event \"1\" --* \"*\" TicketType\n            User \"1\" --* \"*\" Registration\n            Registration \"*\" -- \"1\" TicketType\n        </div>\n    </div>\n</body>\n</html>"
+}
